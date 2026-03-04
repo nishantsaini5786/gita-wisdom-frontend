@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — Gita Wisdom</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #d4a843;
+  --gold-light: #f0c96a;
+  --deep: #0a0608;
+  --lotus: #c45c6a;
+  --text: #e8dcc8;
+  --muted: #9a8a72;
+  --card-bg: rgba(18,12,14,0.97);
+  --input-bg: rgba(10,6,8,0.8);
+  --border: rgba(212,168,67,0.2);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--deep);
+  color: var(--text);
+  font-family: 'Raleway', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: none;
+}
+
+/* CURSOR */
+.cursor {
+  width: 10px; height: 10px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: width 0.3s, height 0.3s;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  width: 32px; height: 32px;
+  border: 1px solid rgba(212,168,67,0.5);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: all 0.15s ease-out;
+}
+
+/* PARTICLES */
+#particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+/* MANDALA */
+.mandala-bg {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 900px; height: 900px;
+  opacity: 0.025;
+  animation: rotateSlow 100s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes rotateSlow { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+/* GLOW ORBS */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(80px);
+  animation: orbFloat 8s ease-in-out infinite;
+}
+.orb1 { width: 400px; height: 400px; background: rgba(212,168,67,0.06); top: -100px; left: -100px; }
+.orb2 { width: 300px; height: 300px; background: rgba(196,92,106,0.08); bottom: -80px; right: -80px; animation-delay: 3s; }
+@keyframes orbFloat {
+  0%,100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-30px) scale(1.05); }
+}
+
+/* PAGE WRAP */
+.page-wrap {
+  display: flex;
+  width: 100%;
+  max-width: 820px;
+  position: relative;
+  z-index: 1;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.8), 0 0 80px rgba(212,168,67,0.04);
+  animation: fadeUp 0.8s ease both;
+  margin: 20px;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* LEFT PANEL */
+.left-panel {
+  width: 42%;
+  background: linear-gradient(160deg, rgba(30,8,8,0.95), rgba(8,5,6,1));
+  padding: 56px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+}
+.left-panel::before {
+  content: '';
+  position: absolute;
+  top: -120px; right: -80px;
+  width: 350px; height: 350px;
+  background: radial-gradient(circle, rgba(212,168,67,0.1) 0%, transparent 70%);
+}
+.left-panel::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: -60px;
+  width: 250px; height: 250px;
+  background: radial-gradient(circle, rgba(196,92,106,0.1) 0%, transparent 70%);
+}
+.panel-logo {
+  font-family: 'Cinzel', serif;
+  font-size: 16px;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 2px;
+}
+.panel-center { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 40px 0; }
+.panel-om {
+  font-size: 72px;
+  margin-bottom: 28px;
+  display: block;
+  animation: omGlow 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(212,168,67,0.4));
+}
+@keyframes omGlow {
+  0%,100% { filter: drop-shadow(0 0 15px rgba(212,168,67,0.3)); transform: scale(1); }
+  50% { filter: drop-shadow(0 0 40px rgba(212,168,67,0.7)); transform: scale(1.06); }
+}
+.panel-title {
+  font-family: 'Cinzel', serif;
+  font-size: 20px;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+.panel-title span {
+  background: linear-gradient(135deg, var(--gold), var(--lotus));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.panel-desc {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+
+/* Rotating Shlokas */
+.shlok-rotator {
+  padding: 20px;
+  border: 1px solid rgba(212,168,67,0.15);
+  background: rgba(212,168,67,0.03);
+  border-radius: 2px;
+  position: relative;
+  min-height: 90px;
+}
+.shlok-slide {
+  position: absolute;
+  inset: 20px;
+  opacity: 0;
+  transition: opacity 0.8s;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.shlok-slide.active { opacity: 1; position: relative; inset: auto; }
+.shlok-slide p {
+  font-size: 12px;
+  color: var(--gold-light);
+  font-style: italic;
+  line-height: 1.7;
+}
+.shlok-slide span {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.shlok-dots {
+  display: flex;
+  gap: 6px;
+  margin-top: 14px;
+}
+.shlok-dot {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: rgba(212,168,67,0.2);
+  transition: background 0.3s, width 0.3s;
+}
+.shlok-dot.active { background: var(--gold); width: 16px; border-radius: 4px; }
+.panel-bottom { font-size: 11px; color: rgba(154,138,114,0.4); letter-spacing: 1px; }
+
+/* RIGHT PANEL */
+.right-panel {
+  flex: 1;
+  background: var(--card-bg);
+  padding: 56px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.form-header { margin-bottom: 36px; }
+.form-header h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 28px;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 6px;
+}
+.form-header p { font-size: 13px; color: var(--muted); }
+
+/* FORM */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+.form-group label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.input-wrap { position: relative; }
+.input-wrap .icon {
+  position: absolute;
+  left: 14px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  pointer-events: none;
+  opacity: 0.65;
+}
+.input-wrap input {
+  width: 100%;
+  padding: 13px 14px 13px 42px;
+  background: var(--input-bg);
+  border: 1px solid rgba(212,168,67,0.12);
+  border-radius: 2px;
+  color: var(--text);
+  font-family: 'Raleway', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  -webkit-text-fill-color: var(--text);
+}
+.input-wrap input::placeholder { color: rgba(154,138,114,0.45); }
+.input-wrap input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212,168,67,0.08);
+}
+.focus-line {
+  position: absolute;
+  bottom: 0; left: 0;
+  height: 1px; width: 0;
+  background: linear-gradient(90deg, var(--gold), var(--lotus));
+  transition: width 0.4s;
+}
+.input-wrap input:focus + .focus-line,
+.input-wrap input:focus ~ .focus-line { width: 100%; }
+.eye-btn {
+  position: absolute;
+  right: 12px; top: 50%;
+  transform: translateY(-50%);
+  background: none; border: none;
+  cursor: none;
+  color: var(--muted);
+  font-size: 16px;
+  padding: 0; width: auto;
+  transition: color 0.3s;
+}
+.eye-btn:hover { color: var(--gold); }
+
+/* FORGOT */
+.forgot-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -10px;
+  margin-bottom: 24px;
+}
+.forgot-link {
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 1px;
+  transition: color 0.3s;
+  border-bottom: 1px solid transparent;
+}
+.forgot-link:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* SUBMIT */
+.submit-btn {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, var(--gold), #b8892a);
+  color: #000;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 2px;
+  cursor: none;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.submit-btn::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 0; height: 0;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  transform: translate(-50%,-50%);
+  transition: width 0.6s, height 0.6s;
+}
+.submit-btn:hover::after { width: 500px; height: 500px; }
+.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 15px 40px rgba(212,168,67,0.3); }
+
+/* LOADING STATE */
+.submit-btn.loading {
+  color: transparent;
+  pointer-events: none;
+}
+.submit-btn.loading::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 20px; height: 20px;
+  border: 2px solid rgba(0,0,0,0.3);
+  border-top-color: #000;
+  border-radius: 50%;
+  transform: translate(-50%,-50%);
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+.divider {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 14px;
+}
+.divider-line { flex: 1; height: 1px; background: rgba(212,168,67,0.1); }
+.divider-text { font-size: 11px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+
+.register-link {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+.register-link a {
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+.register-link a:hover { border-bottom-color: var(--gold); }
+
+/* ERROR SHAKE */
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+.error-msg {
+  font-size: 11px;
+  color: #e74c3c;
+  letter-spacing: 1px;
+  margin-top: 4px;
+  display: none;
+}
+.form-group.has-error input { border-color: #e74c3c !important; box-shadow: 0 0 0 3px rgba(231,76,60,0.1) !important; }
+.form-group.has-error .error-msg { display: block; }
+
+/* SUCCESS OVERLAY */
+.success-overlay {
+  position: fixed; inset: 0;
+  background: rgba(10,6,8,0.97);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  z-index: 9990;
+  opacity: 0; visibility: hidden;
+  transition: all 0.5s;
+}
+.success-overlay.show { opacity: 1; visibility: visible; }
+.success-om {
+  font-size: 90px;
+  animation: successPop 0.7s 0.1s cubic-bezier(0.34,1.56,0.64,1) both;
+  filter: drop-shadow(0 0 40px rgba(212,168,67,0.6));
+}
+@keyframes successPop {
+  from { transform: scale(0) rotate(-180deg); opacity: 0; }
+  to   { transform: scale(1) rotate(0deg);   opacity: 1; }
+}
+.success-title {
+  font-family: 'Cinzel', serif;
+  font-size: 30px;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--gold), var(--lotus));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 20px 0 8px;
+  animation: fadeUp2 0.6s 0.4s ease both;
+}
+.success-sub { color: var(--muted); font-size: 14px; animation: fadeUp2 0.6s 0.5s ease both; }
+.success-bar-wrap {
+  width: 200px; height: 2px;
+  background: rgba(212,168,67,0.1);
+  margin-top: 30px;
+  overflow: hidden;
+  animation: fadeUp2 0.6s 0.6s ease both;
+}
+.success-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--lotus));
+  animation: fillBar 2s 0.8s linear forwards;
+  width: 0;
+}
+@keyframes fillBar { to { width: 100%; } }
+@keyframes fadeUp2 {
+  from { opacity: 0; transform: translateY(15px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* RIPPLE */
+.ripple {
+  position: fixed; border-radius: 50%;
+  background: rgba(212,168,67,0.12);
+  pointer-events: none;
+  transform: scale(0);
+  animation: rippleAnim 0.8s ease-out forwards;
+  z-index: 50;
+}
+@keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
+
+@media (max-width: 650px) {
+  .left-panel { display: none; }
+  .right-panel { padding: 44px 28px; }
+  .page-wrap { max-width: 420px; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<canvas id="particles"></canvas>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<!-- MANDALA -->
+<svg class="mandala-bg" viewBox="0 0 800 800" fill="none">
+  <circle cx="400" cy="400" r="350" stroke="#d4a843" stroke-width="1"/>
+  <circle cx="400" cy="400" r="280" stroke="#d4a843" stroke-width="0.5"/>
+  <circle cx="400" cy="400" r="200" stroke="#d4a843" stroke-width="1"/>
+  <circle cx="400" cy="400" r="120" stroke="#d4a843" stroke-width="0.5"/>
+  <line x1="400" y1="50" x2="400" y2="750" stroke="#d4a843" stroke-width="0.5"/>
+  <line x1="50" y1="400" x2="750" y2="400" stroke="#d4a843" stroke-width="0.5"/>
+  <line x1="152" y1="152" x2="648" y2="648" stroke="#d4a843" stroke-width="0.5"/>
+  <line x1="648" y1="152" x2="152" y2="648" stroke="#d4a843" stroke-width="0.5"/>
+  <polygon points="400,80 700,520 100,520" stroke="#d4a843" stroke-width="0.4" fill="none"/>
+  <polygon points="400,720 700,280 100,280" stroke="#d4a843" stroke-width="0.4" fill="none"/>
+</svg>
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-om">🕉</div>
+  <div class="success-title">Jai Shri Krishna</div>
+  <p class="success-sub">Redirecting to your sacred space...</p>
+  <div class="success-bar-wrap"><div class="success-bar"></div></div>
+</div>
+
+<div class="page-wrap">
+  <!-- LEFT PANEL -->
+  <div class="left-panel">
+    <div class="panel-logo">🕉 GITA SAAR</div>
+    <div class="panel-center">
+      <span class="panel-om">🪷</span>
+      <h2 class="panel-title">Welcome <span>Back, Seeker</span></h2>
+      <p class="panel-desc">Continue your journey through the timeless wisdom of the Bhagavad Gita.</p>
+      <div class="shlok-rotator" id="shlokRotator">
+        <div class="shlok-slide active">
+          <p>"Arise, awake, and stop not till the goal is reached."</p>
+          <span>— Gita 3.30</span>
+        </div>
+      </div>
+      <div class="shlok-dots" id="shlokDots"></div>
+    </div>
+    <div class="panel-bottom">© 2026 Gita Saar</div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+    <div class="form-header">
+      <h2>Welcome Back</h2>
+      <p>Sign in to continue your journey</p>
+    </div>
+
+    <form id="loginForm" novalidate>
+      <div class="form-group" id="emailGroup">
+        <label>Email Address</label>
+        <div class="input-wrap">
+          <span class="icon">✉️</span>
+          <input type="email" id="emailInput" placeholder="your@email.com" required>
+          <div class="focus-line"></div>
+        </div>
+        <span class="error-msg" id="emailErr">Please enter a valid email</span>
+      </div>
+
+      <div class="form-group" id="passGroup">
+        <label>Password</label>
+        <div class="input-wrap">
+          <span class="icon">🔒</span>
+          <input type="password" id="passInput" placeholder="Your password" required>
+          <button type="button" class="eye-btn" onclick="togglePass()">👁</button>
+          <div class="focus-line"></div>
+        </div>
+        <span class="error-msg" id="passErr">Please enter your password</span>
+      </div>
+
+      <div class="forgot-row">
+        <a href="#" class="forgot-link">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">Enter the Path</button>
+    </form>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-text">or</div>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="register-link">
+      New to this path? <a href="register.html">Create an account</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================
+//   GITA WISDOM - LOGIN PAGE (COMPLETE)
+// ============================================
+
+// ===== CURSOR EFFECT =====
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX;
+  my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+
+(function animRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animRing);
+})();
+
+document.querySelectorAll('button, a, .forgot-link').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '18px';
+    cursor.style.height = '18px';
+    ring.style.width = '50px';
+    ring.style.height = '50px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '10px';
+    cursor.style.height = '10px';
+    ring.style.width = '32px';
+    ring.style.height = '32px';
+  });
+});
+
+// ===== RIPPLE EFFECT =====
+document.addEventListener('click', e => {
+  const r = document.createElement('div');
+  r.className = 'ripple';
+  const s = 80;
+  r.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - s/2}px;top:${e.clientY - s/2}px`;
+  document.body.appendChild(r);
+  setTimeout(() => r.remove(), 800);
+});
+
+// ===== PARTICLES =====
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+const pts = Array.from({ length: 50 }, () => ({
+  x: Math.random() * window.innerWidth,
+  y: Math.random() * window.innerHeight,
+  r: Math.random() * 1.2 + 0.3,
+  vx: (Math.random() - 0.5) * 0.25,
+  vy: -Math.random() * 0.35 - 0.05,
+  a: Math.random() * 0.4 + 0.1,
+  c: Math.random() > 0.5 ? '#d4a843' : '#c45c6a'
+}));
+
+(function drawP() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  pts.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.c;
+    ctx.globalAlpha = p.a;
+    ctx.fill();
+    p.x += p.vx;
+    p.y += p.vy;
+    if (p.y < -5) {
+      p.y = canvas.height + 5;
+      p.x = Math.random() * canvas.width;
+    }
+    if (p.x < -5) p.x = canvas.width + 5;
+    if (p.x > canvas.width + 5) p.x = -5;
+  });
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(drawP);
+})();
+
+// ===== ROTATING SHLOKAS =====
+const shlokas = [
+  { text: '"Arise, awake, and stop not till the goal is reached."', ref: '— Gita 3.30' },
+  { text: '"The soul is never born nor dies at any time."', ref: '— Gita 2.20' },
+  { text: '"You have the right to work, but not to the fruit of work."', ref: '— Gita 2.47' },
+  { text: '"Change is the law of the universe. You can be a millionaire in one moment, and a pauper the next."', ref: '— Gita 2.22' },
+];
+
+let currentShlok = 0;
+const rotator = document.getElementById('shlokRotator');
+const dotsEl = document.getElementById('shlokDots');
+
+// Build dots
+shlokas.forEach((_, i) => {
+  const d = document.createElement('div');
+  d.className = 'shlok-dot' + (i === 0 ? ' active' : '');
+  d.onclick = () => goToShlok(i);
+  dotsEl.appendChild(d);
+});
+
+function goToShlok(idx) {
+  currentShlok = idx;
+  rotator.innerHTML = `<div class="shlok-slide active"><p>"${shlokas[idx].text.replace(/"/g, '')}"</p><span>${shlokas[idx].ref}</span></div>`;
+  document.querySelectorAll('.shlok-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+}
+
+setInterval(() => {
+  currentShlok = (currentShlok + 1) % shlokas.length;
+  goToShlok(currentShlok);
+}, 4000);
+
+// ===== PASSWORD TOGGLE =====
+function togglePass() {
+  const inp = document.getElementById('passInput');
+  const btn = document.querySelector('.eye-btn');
+  if (inp.type === 'password') {
+    inp.type = 'text';
+    btn.textContent = '🙈';
+  } else {
+    inp.type = 'password';
+    btn.textContent = '👁';
+  }
+}
+
+// ===== API BASE URL =====
+const API_BASE_URL = 'https://gita-wisdom-backend.onrender.com/api'; // Change this to your deployed URL later
+
+// ===== CHECK IF ALREADY LOGGED IN =====
+(async function checkAuth() {
+  try {
+    const response = await fetch(`${API_BASE_URL}/auth/me`, {
+      credentials: 'include',
+      headers: {
+        'Accept': 'application/json'
+      }
+    });
+    
+    if (response.ok) {
+      const data = await response.json();
+      if (data.success) {
+        // Already logged in, redirect to dashboard
+        window.location.href = 'dashboard.html';
+      }
+    }
+  } catch (error) {
+    // Not logged in or server not running - stay on login page
+    console.log('Not authenticated or server not running');
+  }
+})();
+
+// ===== FORM SUBMIT HANDLER =====
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  
+  const email = document.getElementById('emailInput').value.trim();
+  const pass = document.getElementById('passInput').value;
+  let valid = true;
+
+  // Email validation
+  const emailGroup = document.getElementById('emailGroup');
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    emailGroup.classList.add('has-error');
+    emailGroup.style.animation = 'shake 0.4s ease';
+    setTimeout(() => emailGroup.style.animation = '', 400);
+    valid = false;
+  } else {
+    emailGroup.classList.remove('has-error');
+  }
+
+  // Password validation
+  const passGroup = document.getElementById('passGroup');
+  if (!pass) {
+    passGroup.classList.add('has-error');
+    passGroup.style.animation = 'shake 0.4s ease';
+    setTimeout(() => passGroup.style.animation = '', 400);
+    valid = false;
+  } else {
+    passGroup.classList.remove('has-error');
+  }
+
+  if (!valid) return;
+
+  // Loading state
+  const btn = document.getElementById('submitBtn');
+  btn.classList.add('loading');
+  btn.disabled = true;
+
+  try {
+    // REAL API CALL
+    const response = await fetch(`${API_BASE_URL}/auth/login`, {
+      method: 'POST',
+      credentials: 'include', // CRITICAL: This sends cookies
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        email: email,
+        password: pass
+      })
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+      // Store user data in localStorage
+      if (data.user) {
+        localStorage.setItem('user', JSON.stringify(data.user));
+      }
+      if (data.accessToken) {
+        localStorage.setItem('token', data.accessToken);
+      }
+
+      // Show success overlay
+      document.getElementById('successOverlay').classList.add('show');
+      
+      // Redirect to dashboard after animation
+      setTimeout(() => {
+        window.location.href = 'dashboard.html';
+      }, 2800);
+      
+    } else {
+      // Handle specific error cases
+      btn.classList.remove('loading');
+      btn.disabled = false;
+      
+      if (data.needsVerification) {
+        // Email not verified
+        alert(`⚠️ ${data.message}\n\nPlease check your inbox: ${data.email || email}`);
+      } else if (data.message.includes('Google')) {
+        // Google account
+        alert('❌ This account uses Google Sign-In. Please click "Login with Google"');
+      } else {
+        // Generic error
+        alert(`❌ ${data.message || 'Login failed. Please try again.'}`);
+      }
+    }
+  } catch (error) {
+    console.error('Login error:', error);
+    btn.classList.remove('loading');
+    btn.disabled = false;
+    
+    // Network error - server might not be running
+    alert('❌ Cannot connect to server. Please check if:\n\n1. Backend is running (npm run dev)\n2. Server is on http://localhost:5000\n3. You have internet connection');
+  }
+});
+
+// ===== FORGOT PASSWORD =====
+document.querySelector('.forgot-link').addEventListener('click', async function(e) {
+  e.preventDefault();
+  
+  const email = document.getElementById('emailInput').value.trim();
+  
+  if (!email) {
+    alert('📧 Please enter your email address first');
+    return;
+  }
+  
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    alert('❌ Please enter a valid email address');
+    return;
+  }
+  
+  try {
+    const response = await fetch(`${API_BASE_URL}/auth/forgot-password`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({ email })
+    });
+    
+    const data = await response.json();
+    
+    if (data.success) {
+      alert('📧 Password reset link sent to your email!\n\nPlease check your inbox (and spam folder).');
+    } else {
+      alert(`❌ ${data.message || 'Failed to send reset email'}`);
+    }
+  } catch (error) {
+    console.error('Forgot password error:', error);
+    alert('❌ Cannot connect to server. Please try again later.');
+  }
+});
+
+// ===== CLEAR ERRORS ON INPUT =====
+['emailInput', 'passInput'].forEach(id => {
+  document.getElementById(id).addEventListener('input', function() {
+    const grp = this.closest('.form-group');
+    grp.classList.remove('has-error');
+  });
+});
+
+// ===== GOOGLE LOGIN (for future implementation) =====
+function googleLogin() {
+  window.location.href = `${API_BASE_URL}/auth/google`;
+}
+
+// ===== HELPER FUNCTION: LOGOUT (for testing) =====
+window.testLogout = async function() {
+  try {
+    await fetch(`${API_BASE_URL}/auth/logout`, {
+      method: 'POST',
+      credentials: 'include'
+    });
+    localStorage.removeItem('user');
+    localStorage.removeItem('token');
+    window.location.reload();
+  } catch (error) {
+    console.error('Logout error:', error);
+  }
+};
+
+console.log('🕉 Gita Wisdom Login Page Ready - API:', API_BASE_URL);
+</script>
+</body>
+</html>

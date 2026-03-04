@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register — Gita Wisdom</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #d4a843;
+  --gold-light: #f0c96a;
+  --deep: #0a0608;
+  --maroon: #2d0a0a;
+  --lotus: #c45c6a;
+  --text: #e8dcc8;
+  --muted: #9a8a72;
+  --card-bg: rgba(18,12,14,0.95);
+  --input-bg: rgba(10,6,8,0.8);
+  --border: rgba(212,168,67,0.2);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--deep);
+  color: var(--text);
+  font-family: 'Raleway', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  cursor: none;
+  padding: 20px;
+}
+
+/* CURSOR */
+.cursor {
+  width: 10px; height: 10px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: width 0.3s, height 0.3s;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  width: 32px; height: 32px;
+  border: 1px solid rgba(212,168,67,0.5);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: all 0.15s ease-out;
+}
+
+/* PARTICLES */
+#particles {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* MANDALA BG */
+.mandala-bg {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 800px; height: 800px;
+  opacity: 0.025;
+  animation: rotateSlow 100s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes rotateSlow {
+  to { transform: translate(-50%,-50%) rotate(360deg); }
+}
+
+/* SPLIT LAYOUT */
+.page-wrap {
+  display: flex;
+  width: 100%;
+  max-width: 960px;
+  min-height: 600px;
+  position: relative;
+  z-index: 1;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.7), 0 0 60px rgba(212,168,67,0.05);
+  animation: fadeUp 0.8s ease both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* LEFT PANEL */
+.left-panel {
+  width: 40%;
+  background: linear-gradient(160deg, rgba(45,10,10,0.9), rgba(10,6,8,1));
+  padding: 50px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+}
+.left-panel::before {
+  content: '';
+  position: absolute;
+  top: -100px; left: -100px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(196,92,106,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.left-panel::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; right: -80px;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(212,168,67,0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+.panel-logo {
+  font-family: 'Cinzel', serif;
+  font-size: 18px;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 2px;
+}
+.panel-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 0;
+}
+.panel-om {
+  font-size: 64px;
+  margin-bottom: 24px;
+  display: block;
+  animation: omPulse 4s ease-in-out infinite;
+}
+@keyframes omPulse {
+  0%,100% { text-shadow: 0 0 20px rgba(212,168,67,0.4); transform: scale(1); }
+  50%      { text-shadow: 0 0 50px rgba(212,168,67,0.8); transform: scale(1.05); }
+}
+.panel-title {
+  font-family: 'Cinzel', serif;
+  font-size: 22px;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 14px;
+  line-height: 1.3;
+}
+.panel-title span {
+  background: linear-gradient(135deg, var(--gold), var(--lotus));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.panel-desc {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+.panel-shlok {
+  padding: 18px 20px;
+  border-left: 2px solid var(--gold);
+  background: rgba(212,168,67,0.05);
+}
+.panel-shlok p {
+  font-size: 12px;
+  color: var(--gold-light);
+  font-style: italic;
+  line-height: 1.7;
+  margin-bottom: 6px;
+}
+.panel-shlok span {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.panel-bottom { font-size: 11px; color: rgba(154,138,114,0.5); letter-spacing: 1px; }
+
+/* RIGHT PANEL */
+.right-panel {
+  flex: 1;
+  background: var(--card-bg);
+  padding: 50px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.form-header {
+  margin-bottom: 32px;
+}
+.form-header h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 26px;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 6px;
+}
+.form-header p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* FORM GRID */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.form-group.full { grid-column: 1 / -1; }
+.form-group label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.input-wrap {
+  position: relative;
+}
+.input-wrap .icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  pointer-events: none;
+  opacity: 0.7;
+}
+.input-wrap input {
+  width: 100%;
+  padding: 12px 14px 12px 40px;
+  background: var(--input-bg);
+  border: 1px solid rgba(212,168,67,0.12);
+  border-radius: 2px;
+  color: var(--text);
+  font-family: 'Raleway', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  -webkit-text-fill-color: var(--text);
+}
+.input-wrap input::placeholder { color: rgba(154,138,114,0.5); }
+.input-wrap input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212,168,67,0.08);
+}
+.input-wrap input:focus + .focus-line { width: 100%; }
+.focus-line {
+  position: absolute;
+  bottom: 0; left: 0;
+  height: 1px;
+  width: 0;
+  background: linear-gradient(90deg, var(--gold), var(--lotus));
+  transition: width 0.4s;
+}
+
+/* PASSWORD STRENGTH */
+.strength-bar {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+}
+.strength-seg {
+  flex: 1; height: 2px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px;
+  transition: background 0.3s;
+}
+.strength-seg.weak   { background: #e74c3c; }
+.strength-seg.medium { background: var(--gold); }
+.strength-seg.strong { background: #2ecc71; }
+
+/* EYE TOGGLE */
+.eye-btn {
+  position: absolute;
+  right: 12px; top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: none;
+  color: var(--muted);
+  font-size: 16px;
+  padding: 0;
+  width: auto;
+  transition: color 0.3s;
+}
+.eye-btn:hover { color: var(--gold); }
+
+/* CHECKBOX */
+.checkbox-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.custom-check {
+  width: 18px; height: 18px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--input-bg);
+  flex-shrink: 0;
+  margin-top: 2px;
+  cursor: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  font-size: 11px;
+  color: transparent;
+}
+.custom-check.checked {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #000;
+}
+#agreeCheck { display: none; }
+.checkbox-group p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.checkbox-group p a { color: var(--gold); text-decoration: none; }
+
+/* SUBMIT BTN */
+.submit-btn {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, var(--gold), #b8892a);
+  color: #000;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 2px;
+  cursor: none;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.submit-btn::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 0; height: 0;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  transform: translate(-50%,-50%);
+  transition: width 0.6s, height 0.6s;
+}
+.submit-btn:hover::after { width: 400px; height: 400px; }
+.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 15px 40px rgba(212,168,67,0.3); }
+.submit-btn:disabled { opacity: 0.5; transform: none; }
+
+.login-link {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.login-link a { color: var(--gold); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.3s; }
+.login-link a:hover { border-bottom-color: var(--gold); }
+
+/* SUCCESS OVERLAY */
+.success-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10,6,8,0.97);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9990;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.5s;
+}
+.success-overlay.show { opacity: 1; visibility: visible; }
+.success-icon {
+  font-size: 80px;
+  margin-bottom: 24px;
+  animation: successPop 0.6s 0.2s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes successPop {
+  from { transform: scale(0); }
+  to   { transform: scale(1); }
+}
+.success-title {
+  font-family: 'Cinzel', serif;
+  font-size: 32px;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--gold), var(--lotus));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 12px;
+  animation: fadeUp2 0.6s 0.4s ease both;
+}
+.success-sub {
+  color: var(--muted);
+  font-size: 15px;
+  animation: fadeUp2 0.6s 0.5s ease both;
+}
+@keyframes fadeUp2 {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.success-dots {
+  display: flex; gap: 6px; margin-top: 30px;
+  animation: fadeUp2 0.6s 0.6s ease both;
+}
+.success-dots span {
+  width: 6px; height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  animation: dotBounce 1.2s ease-in-out infinite;
+}
+.success-dots span:nth-child(2) { animation-delay: 0.2s; }
+.success-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dotBounce {
+  0%,100% { transform: translateY(0); opacity: 0.5; }
+  50%      { transform: translateY(-10px); opacity: 1; }
+}
+
+/* RIPPLE */
+.ripple {
+  position: fixed;
+  border-radius: 50%;
+  background: rgba(212,168,67,0.12);
+  pointer-events: none;
+  transform: scale(0);
+  animation: rippleAnim 0.8s ease-out forwards;
+  z-index: 50;
+}
+@keyframes rippleAnim {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+  .left-panel { display: none; }
+  .page-wrap { max-width: 440px; }
+  .right-panel { padding: 40px 28px; }
+  .form-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<canvas id="particles"></canvas>
+
+<!-- MANDALA -->
+<svg class="mandala-bg" viewBox="0 0 800 800" fill="none">
+  <circle cx="400" cy="400" r="350" stroke="#d4a843" stroke-width="1"/>
+  <circle cx="400" cy="400" r="280" stroke="#d4a843" stroke-width="0.5"/>
+  <circle cx="400" cy="400" r="200" stroke="#d4a843" stroke-width="1"/>
+  <circle cx="400" cy="400" r="120" stroke="#d4a843" stroke-width="0.5"/>
+  <line x1="400" y1="50" x2="400" y2="750" stroke="#d4a843" stroke-width="0.5"/>
+  <line x1="50" y1="400" x2="750" y2="400" stroke="#d4a843" stroke-width="0.5"/>
+  <line x1="152" y1="152" x2="648" y2="648" stroke="#d4a843" stroke-width="0.5"/>
+  <line x1="648" y1="152" x2="152" y2="648" stroke="#d4a843" stroke-width="0.5"/>
+  <polygon points="400,80 700,520 100,520" stroke="#d4a843" stroke-width="0.4" fill="none"/>
+  <polygon points="400,720 700,280 100,280" stroke="#d4a843" stroke-width="0.4" fill="none"/>
+</svg>
+
+<!-- SUCCESS OVERLAY (updated for registration) -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-icon">🕉</div>
+  <div class="success-title" id="successTitle">Welcome, Seeker!</div>
+  <p class="success-sub" id="successMessage">Verification email sent. Please check your inbox.</p>
+  <div class="success-dots">
+    <span></span><span></span><span></span>
+  </div>
+</div>
+
+<div class="page-wrap">
+  <!-- LEFT PANEL -->
+  <div class="left-panel">
+    <div class="panel-logo">🕉 GITA SAAR</div>
+    <div class="panel-center">
+      <span class="panel-om">🪷</span>
+      <h2 class="panel-title">Begin Your <span>Spiritual Journey</span></h2>
+      <p class="panel-desc">Join thousands of seekers discovering the timeless wisdom of the Bhagavad Gita every day.</p>
+      <div class="panel-shlok">
+        <p>"The soul is never born nor dies. It is eternal, ancient, and does not perish when the body perishes."</p>
+        <span>— Gita 2.20</span>
+      </div>
+    </div>
+    <div class="panel-bottom">© 2026 Gita Saar</div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+    <div class="form-header">
+      <h2>Create Account</h2>
+      <p>Fill in your details to start your sacred journey</p>
+    </div>
+
+    <form id="registerForm" autocomplete="off">
+      <div class="form-grid">
+        <!-- Full Name -->
+        <div class="form-group">
+          <label>Full Name</label>
+          <div class="input-wrap">
+            <span class="icon">👤</span>
+            <input type="text" id="name" placeholder="Your name" required>
+            <div class="focus-line"></div>
+          </div>
+          <span class="error-msg" id="nameErr"></span>
+        </div>
+        <!-- Age -->
+        <div class="form-group">
+          <label>Age</label>
+          <div class="input-wrap">
+            <span class="icon">🎂</span>
+            <input type="number" id="age" placeholder="Your age" min="5" max="120">
+            <div class="focus-line"></div>
+          </div>
+          <span class="error-msg" id="ageErr"></span>
+        </div>
+        <!-- Email -->
+        <div class="form-group full">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <span class="icon">✉️</span>
+            <input type="email" id="email" placeholder="your@email.com" required>
+            <div class="focus-line"></div>
+          </div>
+          <span class="error-msg" id="emailErr"></span>
+        </div>
+        <!-- Phone -->
+        <div class="form-group full">
+          <label>Contact Number</label>
+          <div class="input-wrap">
+            <span class="icon">📱</span>
+            <input type="tel" id="phone" placeholder="+91 98765 43210">
+            <div class="focus-line"></div>
+          </div>
+          <span class="error-msg" id="phoneErr"></span>
+        </div>
+        <!-- Password -->
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <span class="icon">🔒</span>
+            <input type="password" id="password" placeholder="Min 6 chars" required oninput="checkStrength(this.value)">
+            <button type="button" class="eye-btn" onclick="togglePass('password', this)">👁</button>
+            <div class="focus-line"></div>
+          </div>
+          <div class="strength-bar">
+            <div class="strength-seg" id="s1"></div>
+            <div class="strength-seg" id="s2"></div>
+            <div class="strength-seg" id="s3"></div>
+            <div class="strength-seg" id="s4"></div>
+          </div>
+          <span class="error-msg" id="passwordErr"></span>
+        </div>
+        <!-- Confirm Password -->
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <div class="input-wrap">
+            <span class="icon">🔑</span>
+            <input type="password" id="confirmPass" placeholder="Repeat password" required>
+            <button type="button" class="eye-btn" onclick="togglePass('confirmPass', this)">👁</button>
+            <div class="focus-line"></div>
+          </div>
+          <span class="error-msg" id="confirmErr"></span>
+        </div>
+      </div>
+
+      <!-- Checkbox -->
+      <div class="checkbox-group" onclick="toggleCheck()">
+        <div class="custom-check" id="checkBox">✓</div>
+        <input type="checkbox" id="agreeCheck">
+        <p>I have read all the details and agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></p>
+      </div>
+      <span class="error-msg" id="termsErr" style="text-align: center; margin-bottom: 10px;"></span>
+
+      <button type="submit" class="submit-btn" id="submitBtn">Create Sacred Account</button>
+    </form>
+
+    <div class="login-link">
+      Already on the path? <a href="login.html">Login here</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================
+//   GITA WISDOM - REGISTER PAGE (COMPLETE)
+// ============================================
+
+// ===== CURSOR =====
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top  = my + 'px';
+});
+
+(function animRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top  = ry + 'px';
+  requestAnimationFrame(animRing);
+})();
+
+document.querySelectorAll('button, a, .custom-check').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '18px'; cursor.style.height = '18px';
+    ring.style.width = '50px';  ring.style.height = '50px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '10px'; cursor.style.height = '10px';
+    ring.style.width = '32px';  ring.style.height = '32px';
+  });
+});
+
+// ===== RIPPLE =====
+document.addEventListener('click', e => {
+  const r = document.createElement('div');
+  r.className = 'ripple';
+  const s = 80;
+  r.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - s/2}px;top:${e.clientY - s/2}px`;
+  document.body.appendChild(r);
+  setTimeout(() => r.remove(), 800);
+});
+
+// ===== PARTICLES =====
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+window.addEventListener('resize', () => { 
+  canvas.width = window.innerWidth; 
+  canvas.height = window.innerHeight; 
+});
+
+const pts = Array.from({length: 50}, () => ({
+  x: Math.random() * window.innerWidth,
+  y: Math.random() * window.innerHeight,
+  r: Math.random() * 1.2 + 0.3,
+  vx: (Math.random() - 0.5) * 0.25,
+  vy: -Math.random() * 0.35 - 0.05,
+  a: Math.random() * 0.4 + 0.1,
+  c: Math.random() > 0.5 ? '#d4a843' : '#c45c6a'
+}));
+
+(function drawP() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  pts.forEach(p => {
+    ctx.beginPath(); 
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.c; 
+    ctx.globalAlpha = p.a; 
+    ctx.fill();
+    p.x += p.vx; 
+    p.y += p.vy;
+    if (p.y < -5) { 
+      p.y = canvas.height + 5; 
+      p.x = Math.random() * canvas.width; 
+    }
+    if (p.x < -5) p.x = canvas.width + 5;
+    if (p.x > canvas.width + 5) p.x = -5;
+  });
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(drawP);
+})();
+
+// ===== API BASE URL =====
+const API_BASE_URL = 'https://gita-wisdom-backend.onrender.com/api'; // Change this for production
+
+// ===== PASSWORD STRENGTH =====
+function checkStrength(val) {
+  const segs = ['s1','s2','s3','s4'];
+  segs.forEach(s => { document.getElementById(s).className = 'strength-seg'; });
+  if (!val) return;
+  
+  let score = 0;
+  if (val.length >= 6) score++;
+  if (val.length >= 10) score++;
+  if (/[A-Z]/.test(val) && /[0-9]/.test(val)) score++;
+  if (/[^A-Za-z0-9]/.test(val)) score++;
+  
+  const cls = score <= 1 ? 'weak' : score <= 2 ? 'medium' : 'strong';
+  for (let i = 0; i < score; i++) {
+    document.getElementById(segs[i]).classList.add(cls);
+  }
+}
+
+// ===== EYE TOGGLE =====
+function togglePass(id, btn) {
+  const inp = document.getElementById(id);
+  if (inp.type === 'password') { 
+    inp.type = 'text'; 
+    btn.textContent = '🙈'; 
+  } else { 
+    inp.type = 'password'; 
+    btn.textContent = '👁'; 
+  }
+}
+
+// ===== CHECKBOX =====
+let agreed = false;
+function toggleCheck() {
+  agreed = !agreed;
+  document.getElementById('checkBox').classList.toggle('checked', agreed);
+  document.getElementById('agreeCheck').checked = agreed;
+  document.getElementById('termsErr').textContent = '';
+}
+
+// ===== CLEAR ALL ERRORS =====
+function clearAllErrors() {
+  document.querySelectorAll('.error-msg').forEach(el => el.textContent = '');
+  document.querySelectorAll('.form-group').forEach(el => el.classList.remove('has-error'));
+  document.getElementById('checkBox').style.borderColor = '';
+}
+
+// ===== SHOW FIELD ERROR =====
+function showFieldError(fieldId, message) {
+  const field = document.getElementById(fieldId);
+  if (field) {
+    const group = field.closest('.form-group');
+    if (group) group.classList.add('has-error');
+    
+    const errorEl = document.getElementById(fieldId + 'Err');
+    if (errorEl) errorEl.textContent = message;
+  }
+}
+
+// ===== FORM SUBMIT (REAL API) =====
+document.getElementById('registerForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  
+  // Clear previous errors
+  clearAllErrors();
+  
+  // Get form values
+  const name = document.getElementById('name').value.trim();
+  const age = document.getElementById('age').value;
+  const email = document.getElementById('email').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const password = document.getElementById('password').value;
+  const confirmPass = document.getElementById('confirmPass').value;
+  
+  let isValid = true;
+  
+  // Validate name
+  if (!name) {
+    showFieldError('name', 'Name is required');
+    isValid = false;
+  } else if (name.length < 2) {
+    showFieldError('name', 'Name must be at least 2 characters');
+    isValid = false;
+  }
+  
+  // Validate email
+  if (!email) {
+    showFieldError('email', 'Email is required');
+    isValid = false;
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showFieldError('email', 'Please enter a valid email');
+    isValid = false;
+  }
+  
+  // Validate password
+  if (!password) {
+    showFieldError('password', 'Password is required');
+    isValid = false;
+  } else if (password.length < 6) {
+    showFieldError('password', 'Password must be at least 6 characters');
+    isValid = false;
+  } else if (!/(?=.*[A-Za-z])(?=.*\d)/.test(password)) {
+    showFieldError('password', 'Password must contain at least one letter and one number');
+    isValid = false;
+  }
+  
+  // Confirm password
+  if (password !== confirmPass) {
+    showFieldError('confirmPass', 'Passwords do not match');
+    isValid = false;
+  }
+  
+  // Terms agreement
+  if (!agreed) {
+    document.getElementById('termsErr').textContent = 'Please accept the Terms of Service';
+    document.getElementById('checkBox').style.borderColor = '#e74c3c';
+    isValid = false;
+  }
+  
+  if (!isValid) return;
+  
+  // Show loading state
+  const btn = document.getElementById('submitBtn');
+  btn.classList.add('loading');
+  btn.disabled = true;
+  
+  try {
+    // REAL API CALL
+    const response = await fetch(`${API_BASE_URL}/auth/register`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        password: password,
+        confirmPassword: confirmPass,
+        age: age ? parseInt(age) : undefined,
+        phone: phone || undefined
+      })
+    });
+    
+    const data = await response.json();
+    
+    if (data.success) {
+      // Update success overlay messages
+      document.getElementById('successTitle').textContent = 'Registration Successful! 🕉';
+      document.getElementById('successMessage').innerHTML = `Verification email sent to:<br><strong>${email}</strong><br><br>Please check your inbox.`;
+      
+      // Show success overlay
+      document.getElementById('successOverlay').classList.add('show');
+      
+      // Redirect to login after delay
+      setTimeout(() => { 
+        window.location.href = `login.html?email=${encodeURIComponent(email)}&registered=true`; 
+      }, 4000);
+      
+    } else {
+      // Show error message
+      btn.classList.remove('loading');
+      btn.disabled = false;
+      
+      // Handle specific field errors from backend
+      if (data.errors) {
+        data.errors.forEach(err => {
+          if (err.param === 'email') showFieldError('email', err.msg);
+          if (err.param === 'password') showFieldError('password', err.msg);
+          if (err.param === 'name') showFieldError('name', err.msg);
+        });
+      } else if (data.message) {
+        // Check if email already exists
+        if (data.message.includes('email already exists') || data.message.includes('duplicate')) {
+          showFieldError('email', 'This email is already registered. Please login.');
+        } else {
+          alert('❌ ' + data.message);
+        }
+      }
+    }
+    
+  } catch (error) {
+    console.error('Registration error:', error);
+    btn.classList.remove('loading');
+    btn.disabled = false;
+    
+    // Network error
+    alert('❌ Cannot connect to server. Please check if:\n\n1. Backend is running (npm run dev)\n2. Server is on http://localhost:5000');
+  }
+});
+
+// ===== CHECK IF ALREADY LOGGED IN =====
+(async function checkAuth() {
+  try {
+    const response = await fetch(`${API_BASE_URL}/auth/me`, {
+      credentials: 'include'
+    });
+    
+    if (response.ok) {
+      const data = await response.json();
+      if (data.success) {
+        // Already logged in, redirect to dashboard
+        window.location.href = 'dashboard.html';
+      }
+    }
+  } catch (error) {
+    // Not logged in - stay on register page
+    console.log('Not authenticated');
+  }
+})();
+
+// ===== CHECK URL PARAMETERS =====
+(function checkUrlParams() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const email = urlParams.get('email');
+  const error = urlParams.get('error');
+  
+  if (email) {
+    document.getElementById('email').value = email;
+  }
+  
+  if (error === 'registration_failed') {
+    alert('Registration failed. Please try again.');
+  }
+})();
+
+console.log('🕉 Gita Wisdom Registration Page Ready - API:', API_BASE_URL);
+</script>
+</body>
+</html>

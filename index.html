@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gita Wisdom — Eternal Knowledge</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #d4a843;
+  --gold-light: #f0c96a;
+  --deep: #0a0608;
+  --maroon: #2d0a0a;
+  --lotus: #c45c6a;
+  --text: #e8dcc8;
+  --muted: #9a8a72;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--deep);
+  color: var(--text);
+  font-family: 'Raleway', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+.cursor {
+  width: 12px; height: 12px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(212,168,67,0.5);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: transform 0.15s ease-out, width 0.3s, height 0.3s;
+}
+body:hover .cursor { opacity: 1; }
+
+/* PARTICLES CANVAS */
+#particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+/* MANDALA BG */
+.mandala-bg {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 900px; height: 900px;
+  opacity: 0.03;
+  animation: rotateMandala 120s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes rotateMandala {
+  from { transform: translate(-50%,-50%) rotate(0deg); }
+  to   { transform: translate(-50%,-50%) rotate(360deg); }
+}
+
+/* NAVBAR */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 60px;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: linear-gradient(to bottom, rgba(10,6,8,0.95), transparent);
+  backdrop-filter: blur(8px);
+  transition: all 0.4s;
+}
+nav.scrolled { background: rgba(10,6,8,0.97); border-bottom: 1px solid rgba(212,168,67,0.15); }
+.logo {
+  font-family: 'Cinzel', serif;
+  font-size: 20px;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 2px;
+}
+.logo span { font-size: 18px; }
+.nav-btn {
+  padding: 11px 28px;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: 'Raleway', sans-serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-radius: 2px;
+  cursor: none;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.nav-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform: translateX(-100%);
+  transition: transform 0.3s;
+  z-index: -1;
+}
+.nav-btn:hover { color: #000; }
+.nav-btn:hover::before { transform: translateX(0); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 120px 20px 60px;
+  position: relative;
+  z-index: 1;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px;
+  border: 1px solid rgba(212,168,67,0.4);
+  border-radius: 100px;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 40px;
+  animation: fadeInDown 1s ease both;
+}
+.hero-badge::before { content: '🕉'; font-size: 14px; }
+
+.hero h1 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(36px, 7vw, 80px);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 28px;
+  animation: fadeInUp 1s 0.2s ease both;
+}
+.hero h1 .line1 {
+  display: block;
+  background: linear-gradient(135deg, #fff 30%, var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero h1 .line2 {
+  display: block;
+  background: linear-gradient(135deg, var(--gold), var(--lotus));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  max-width: 600px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-bottom: 50px;
+  font-weight: 300;
+  animation: fadeInUp 1s 0.4s ease both;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: fadeInUp 1s 0.6s ease both;
+}
+.btn-primary {
+  padding: 16px 40px;
+  background: linear-gradient(135deg, var(--gold), #b8892a);
+  color: #000;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 2px;
+  cursor: none;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 0; height: 0;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  transform: translate(-50%,-50%);
+  transition: width 0.6s, height 0.6s;
+}
+.btn-primary:hover::after { width: 300px; height: 300px; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 15px 40px rgba(212,168,67,0.35); }
+
+.btn-secondary {
+  padding: 16px 40px;
+  background: transparent;
+  color: var(--text);
+  font-family: 'Raleway', sans-serif;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: 1px solid rgba(232,220,200,0.25);
+  border-radius: 2px;
+  cursor: none;
+  transition: all 0.3s;
+}
+.btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+/* SCROLL INDICATOR */
+.scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  animation: fadeIn 2s 1.5s ease both;
+}
+.scroll-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%,100% { opacity: 0.3; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.2); }
+}
+
+/* FLOATING SHLOK PREVIEW */
+.shlok-float {
+  margin-top: 70px;
+  padding: 30px 40px;
+  border: 1px solid rgba(212,168,67,0.2);
+  border-radius: 4px;
+  background: rgba(212,168,67,0.04);
+  max-width: 620px;
+  animation: fadeInUp 1s 0.8s ease both;
+  position: relative;
+  text-align: center;
+}
+.shlok-float::before {
+  content: '"';
+  position: absolute;
+  top: -20px; left: 20px;
+  font-family: 'Cinzel', serif;
+  font-size: 80px;
+  color: var(--gold);
+  opacity: 0.2;
+  line-height: 1;
+}
+.shlok-sanskrit {
+  font-family: 'Cinzel', serif;
+  font-size: 15px;
+  color: var(--gold-light);
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  opacity: 0;
+  animation: typeIn 2s 1.5s ease forwards;
+}
+.shlok-meaning {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+  font-style: italic;
+}
+@keyframes typeIn {
+  from { opacity: 0; letter-spacing: 8px; }
+  to   { opacity: 1; letter-spacing: 1px; }
+}
+
+/* DIVIDER */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 60px;
+  margin: 20px 0;
+}
+.divider-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, rgba(212,168,67,0.3), transparent); }
+.divider-icon { color: var(--gold); font-size: 20px; }
+
+/* FEATURES */
+.features {
+  padding: 100px 20px;
+  position: relative;
+  z-index: 1;
+}
+.features-inner { max-width: 1100px; margin: auto; }
+.section-label {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s;
+}
+.section-label.visible { opacity: 1; transform: translateY(0); }
+.section-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(28px, 4vw, 46px);
+  text-align: center;
+  margin-bottom: 70px;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s 0.1s;
+}
+.section-title.visible { opacity: 1; transform: translateY(0); }
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2px;
+}
+.card {
+  padding: 44px 32px;
+  background: rgba(15,10,12,0.8);
+  border: 1px solid rgba(212,168,67,0.1);
+  transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(40px);
+}
+.card.visible { opacity: 1; transform: translateY(0); }
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(212,168,67,0.08), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: scaleX(0);
+  transition: transform 0.4s;
+}
+.card:hover::before { opacity: 1; }
+.card:hover::after { transform: scaleX(1); }
+.card:hover { transform: translateY(-6px); border-color: rgba(212,168,67,0.3); }
+.card-icon {
+  font-size: 36px;
+  margin-bottom: 20px;
+  display: block;
+  animation: float 4s ease-in-out infinite;
+}
+.card:nth-child(2) .card-icon { animation-delay: 0.5s; }
+.card:nth-child(3) .card-icon { animation-delay: 1s; }
+.card:nth-child(4) .card-icon { animation-delay: 1.5s; }
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+.card h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 16px;
+  color: var(--gold-light);
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+.card p { font-size: 14px; line-height: 1.7; color: var(--muted); }
+
+/* STATS */
+.stats {
+  padding: 80px 20px;
+  background: linear-gradient(135deg, rgba(45,10,10,0.5), rgba(10,6,8,0.8));
+  border-top: 1px solid rgba(212,168,67,0.1);
+  border-bottom: 1px solid rgba(212,168,67,0.1);
+  position: relative;
+  z-index: 1;
+}
+.stats-grid {
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+  flex-wrap: wrap;
+  max-width: 800px;
+  margin: auto;
+}
+.stat-item { text-align: center; }
+.stat-num {
+  font-family: 'Cinzel', serif;
+  font-size: 52px;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--gold), var(--lotus));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.stat-label { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); }
+
+/* TESTIMONIAL */
+.testimonial-section {
+  padding: 100px 20px;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+.testimonial-track {
+  display: flex;
+  gap: 30px;
+  animation: scrollLeft 30s linear infinite;
+  width: max-content;
+}
+.testimonial-track:hover { animation-play-state: paused; }
+@keyframes scrollLeft {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.testimonial-card {
+  width: 340px;
+  padding: 32px;
+  background: rgba(20,13,15,0.9);
+  border: 1px solid rgba(212,168,67,0.12);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.t-stars { color: var(--gold); font-size: 14px; margin-bottom: 14px; }
+.t-text { font-size: 14px; line-height: 1.7; color: var(--muted); margin-bottom: 18px; font-style: italic; }
+.t-author { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-light); }
+.t-fade-left, .t-fade-right {
+  position: absolute;
+  top: 0; width: 150px; height: 100%;
+  z-index: 2; pointer-events: none;
+}
+.t-fade-left { left: 0; background: linear-gradient(to right, var(--deep), transparent); }
+.t-fade-right { right: 0; background: linear-gradient(to left, var(--deep), transparent); }
+
+/* CTA SECTION */
+.cta-section {
+  padding: 120px 20px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.cta-glow {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(212,168,67,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cta-section h2 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(28px, 5vw, 56px);
+  margin-bottom: 20px;
+  color: #fff;
+}
+.cta-section p { color: var(--muted); font-size: 16px; margin-bottom: 50px; }
+
+/* FOOTER */
+footer {
+  padding: 40px 60px;
+  border-top: 1px solid rgba(212,168,67,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: gap;
+  position: relative;
+  z-index: 1;
+}
+.footer-logo {
+  font-family: 'Cinzel', serif;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+.footer-copy { color: var(--muted); font-size: 13px; }
+
+/* ANIMATIONS */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* RIPPLE on click */
+.ripple {
+  position: fixed;
+  border-radius: 50%;
+  background: rgba(212,168,67,0.15);
+  pointer-events: none;
+  transform: scale(0);
+  animation: rippleAnim 0.8s ease-out forwards;
+  z-index: 50;
+}
+@keyframes rippleAnim {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* PAGE LOADER */
+.loader {
+  position: fixed;
+  inset: 0;
+  background: var(--deep);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 0.8s, visibility 0.8s;
+}
+.loader.hidden { opacity: 0; visibility: hidden; }
+.loader-symbol {
+  font-size: 60px;
+  animation: spinPulse 2s ease-in-out infinite;
+}
+.loader-bar {
+  width: 200px; height: 1px;
+  background: rgba(212,168,67,0.2);
+  margin-top: 30px;
+  overflow: hidden;
+}
+.loader-fill {
+  height: 100%;
+  background: var(--gold);
+  animation: loadFill 1.5s ease forwards;
+}
+@keyframes spinPulse {
+  0%,100% { transform: scale(1) rotate(0deg); opacity: 0.8; }
+  50%      { transform: scale(1.2) rotate(180deg); opacity: 1; }
+}
+@keyframes loadFill {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-symbol">🕉</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- PARTICLES -->
+<canvas id="particles"></canvas>
+
+<!-- MANDALA -->
+<svg class="mandala-bg" viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="400" cy="400" r="350" stroke="#d4a843" stroke-width="1"/>
+  <circle cx="400" cy="400" r="300" stroke="#d4a843" stroke-width="0.5"/>
+  <circle cx="400" cy="400" r="250" stroke="#d4a843" stroke-width="1"/>
+  <circle cx="400" cy="400" r="200" stroke="#d4a843" stroke-width="0.5"/>
+  <circle cx="400" cy="400" r="150" stroke="#d4a843" stroke-width="1"/>
+  <circle cx="400" cy="400" r="100" stroke="#d4a843" stroke-width="0.5"/>
+  <circle cx="400" cy="400" r="50" stroke="#d4a843" stroke-width="1"/>
+  <line x1="400" y1="50" x2="400" y2="750" stroke="#d4a843" stroke-width="0.5"/>
+  <line x1="50" y1="400" x2="750" y2="400" stroke="#d4a843" stroke-width="0.5"/>
+  <line x1="152" y1="152" x2="648" y2="648" stroke="#d4a843" stroke-width="0.5"/>
+  <line x1="648" y1="152" x2="152" y2="648" stroke="#d4a843" stroke-width="0.5"/>
+  <polygon points="400,100 700,500 100,500" stroke="#d4a843" stroke-width="0.5" fill="none"/>
+  <polygon points="400,700 100,300 700,300" stroke="#d4a843" stroke-width="0.5" fill="none"/>
+  <polygon points="400,150 650,550 150,550" stroke="#d4a843" stroke-width="0.3" fill="none"/>
+  <polygon points="400,650 650,250 150,250" stroke="#d4a843" stroke-width="0.3" fill="none"/>
+</svg>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="logo"><span>🕉</span> GITA SAAR</div>
+  <button class="nav-btn" onclick="goToAuth()">Login / Register</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Sacred Knowledge Since 5000 BCE</div>
+  <h1>
+    <span class="line1">GITA का अमर ज्ञान</span>
+    <span class="line2">सकारात्मक LIFE PATH</span>
+  </h1>
+  <p>Experience powerful verses from the Bhagavad Gita — with Sanskrit, Hindi & English meanings and real-life examples. Build inner strength, clarity, and peace daily.</p>
+  <div class="hero-cta">
+    <button class="btn-primary" onclick="goToAuth()">Begin Your Journey</button>
+    <button class="btn-secondary" onclick="scrollFeatures()">Explore Features</button>
+  </div>
+  <div class="shlok-float">
+    <div class="shlok-sanskrit">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन</div>
+    <p class="shlok-meaning">"You have the right to perform your duties, but never to the fruits of your actions. Never let the results be your motive."</p>
+    <p style="font-size:11px; color:#5a4e3a; margin-top:12px; letter-spacing:2px;">— Bhagavad Gita 2.47</p>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-icon">🪷</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="features-inner">
+    <div class="section-label" id="sl1">Why Gita Saar?</div>
+    <h2 class="section-title" id="st1">Ancient Shlok, Modern Interface</h2>
+    <div class="feature-grid">
+      <div class="card" id="c1" style="transition-delay:0s">
+        <span class="card-icon">📿</span>
+        <h3>Random Shlok</h3>
+        <p>Receive one powerful verse at a time without repetition. Every day brings fresh Shlok from all 18 chapters.</p>
+      </div>
+      <div class="card" id="c2" style="transition-delay:0.1s">
+        <span class="card-icon">🌐</span>
+        <h3>Dual Language</h3>
+        <p>Understand every shlok in both Hindi and English, alongside the original Sanskrit.</p>
+      </div>
+      <div class="card" id="c3" style="transition-delay:0.2s">
+        <span class="card-icon">💡</span>
+        <h3>Real Life Examples</h3>
+        <p>See how 5000-year-old ancient thoughts applies directly to modern life situations and challenges.</p>
+      </div>
+      <div class="card" id="c4" style="transition-delay:0.3s">
+        <span class="card-icon">👤</span>
+        <h3>Personal History</h3>
+        <p>Track every shloka you have read. Build a personal library of Saar and revisit insights anytime.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-num" id="stat1">700</div>
+      <div class="stat-label">Total Shlokas</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="stat2">18</div>
+      <div class="stat-label">Chapters</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="stat3">3</div>
+      <div class="stat-label">Languages</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Saar</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonial-section">
+  <div class="section-label visible" style="opacity:1; transform:none; margin-bottom:14px; text-align:center;">What Readers Say</div>
+  <h2 class="section-title visible" style="opacity:1; transform:none; margin-bottom:50px;">Transforming Lives Daily</h2>
+  <div style="position:relative; overflow:hidden;">
+    <div class="t-fade-left"></div>
+    <div class="t-fade-right"></div>
+    <div class="testimonial-track" id="testimonialTrack">
+      <!-- Cards duplicated for infinite loop -->
+      <div class="testimonial-card"><div class="t-stars">★★★★★</div><p class="t-text">"This site changed how I start my mornings. Reading one shloka with its meaning gives me clarity for the entire day."</p><div class="t-author">Priya S. — Mumbai</div></div>
+      <div class="testimonial-card"><div class="t-stars">★★★★★</div><p class="t-text">"The real-life examples are what make this special. I finally understand how to apply Gita wisdom in my career."</p><div class="t-author">Rahul M. — Delhi</div></div>
+      <div class="testimonial-card"><div class="t-stars">★★★★★</div><p class="t-text">"Beautiful design and deep content. I revisit it daily. The personal history feature is a wonderful touch."</p><div class="t-author">Ananya K. — Bangalore</div></div>
+      <div class="testimonial-card"><div class="t-stars">★★★★★</div><p class="t-text">"As a student, I find the Hindi + English explanations incredibly helpful. Makes learning so much easier."</p><div class="t-author">Vikram P. — Pune</div></div>
+      <div class="testimonial-card"><div class="t-stars">★★★★★</div><p class="t-text">"In times of stress, this site is my anchor. The wisdom here is truly timeless and universally applicable."</p><div class="t-author">Meera T. — Jaipur</div></div>
+      <!-- Duplicates for seamless loop -->
+      <div class="testimonial-card"><div class="t-stars">★★★★★</div><p class="t-text">"This site changed how I start my mornings. Reading one shloka with its meaning gives me clarity for the entire day."</p><div class="t-author">Priya S. — Mumbai</div></div>
+      <div class="testimonial-card"><div class="t-stars">★★★★★</div><p class="t-text">"The real-life examples are what make this special. I finally understand how to apply Gita wisdom in my career."</p><div class="t-author">Rahul M. — Delhi</div></div>
+      <div class="testimonial-card"><div class="t-stars">★★★★★</div><p class="t-text">"Beautiful design and deep content. I revisit it daily. The personal history feature is a wonderful touch."</p><div class="t-author">Ananya K. — Bangalore</div></div>
+      <div class="testimonial-card"><div class="t-stars">★★★★★</div><p class="t-text">"As a student, I find the Hindi + English explanations incredibly helpful. Makes learning so much easier."</p><div class="t-author">Vikram P. — Pune</div></div>
+      <div class="testimonial-card"><div class="t-stars">★★★★★</div><p class="t-text">"In times of stress, this site is my anchor. The wisdom here is truly timeless and universally applicable."</p><div class="t-author">Meera T. — Jaipur</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-glow"></div>
+  <h2>Begin Your Spiritual Journey</h2>
+  <p>Join thousands discovering ancient wisdom every day</p>
+  <button class="btn-primary" onclick="goToAuth()" style="font-size:15px; padding:18px 50px;">Start Reading Now — Free</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">🕉 GITA SAAR</div>
+  <div class="footer-copy">© 2026 Gita Saar · All Rights Reserved</div>
+</footer>
+
+<script>
+// LOADER
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+  }, 1600);
+});
+
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top  = my + 'px';
+});
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top  = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+document.querySelectorAll('button, a').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '20px';
+    cursor.style.height = '20px';
+    ring.style.width = '56px';
+    ring.style.height = '56px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '12px';
+    cursor.style.height = '12px';
+    ring.style.width = '36px';
+    ring.style.height = '36px';
+  });
+});
+
+// CLICK RIPPLE
+document.addEventListener('click', e => {
+  const r = document.createElement('div');
+  r.className = 'ripple';
+  const size = 80;
+  r.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - size/2}px;top:${e.clientY - size/2}px`;
+  document.body.appendChild(r);
+  setTimeout(() => r.remove(), 800);
+});
+
+// NAVBAR SCROLL
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+  checkVisibility();
+});
+
+// SCROLL REVEAL
+function checkVisibility() {
+  const ids = ['sl1','st1','c1','c2','c3','c4'];
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.88) el.classList.add('visible');
+  });
+}
+checkVisibility();
+
+// PARTICLES
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+for (let i = 0; i < 70; i++) {
+  particles.push({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    r: Math.random() * 1.5 + 0.3,
+    vx: (Math.random() - 0.5) * 0.3,
+    vy: -Math.random() * 0.4 - 0.1,
+    alpha: Math.random() * 0.5 + 0.1,
+    color: Math.random() > 0.5 ? '#d4a843' : '#c45c6a'
+  });
+}
+
+function drawParticles() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.globalAlpha = p.alpha;
+    ctx.fill();
+    p.x += p.vx;
+    p.y += p.vy;
+    if (p.y < -5) { p.y = H + 5; p.x = Math.random() * W; }
+    if (p.x < -5) p.x = W + 5;
+    if (p.x > W + 5) p.x = -5;
+  });
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// COUNTER ANIMATION
+function animateCounter(el, target, duration) {
+  let start = 0;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    start = Math.min(start + step, target);
+    el.textContent = Math.floor(start);
+    if (start >= target) clearInterval(timer);
+  }, 16);
+}
+let statsAnimated = false;
+function checkStats() {
+  if (statsAnimated) return;
+  const statsEl = document.querySelector('.stats');
+  if (!statsEl) return;
+  const rect = statsEl.getBoundingClientRect();
+  if (rect.top < window.innerHeight * 0.85) {
+    statsAnimated = true;
+    animateCounter(document.getElementById('stat1'), 700, 1500);
+    animateCounter(document.getElementById('stat2'), 18, 1000);
+    animateCounter(document.getElementById('stat3'), 3, 800);
+  }
+}
+window.addEventListener('scroll', checkStats);
+checkStats();
+
+function goToAuth() { window.location.href = "register.html"; }
+function scrollFeatures() { document.getElementById('features').scrollIntoView({ behavior: 'smooth' }); }
+</script>
+</body>
+</html>

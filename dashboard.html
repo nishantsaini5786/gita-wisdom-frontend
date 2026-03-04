@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Gita Wisdom</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Raleway:wght@300;400;500;600&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #d4a843;
+  --gold-light: #f0c96a;
+  --gold-dim: rgba(212,168,67,0.12);
+  --deep: #07040a;
+  --surface: #0f0a10;
+  --surface2: #150f18;
+  --lotus: #c45c6a;
+  --teal: #4ab8a0;
+  --text: #e8dcc8;
+  --muted: #8a7a6a;
+  --border: rgba(212,168,67,0.15);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--deep);
+  color: var(--text);
+  font-family: 'Raleway', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CURSOR */
+.cursor {
+  width: 10px; height: 10px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed; pointer-events: none;
+  z-index: 9999; transform: translate(-50%,-50%);
+  transition: width .3s, height .3s;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  width: 30px; height: 30px;
+  border: 1px solid rgba(212,168,67,0.5);
+  border-radius: 50%;
+  position: fixed; pointer-events: none;
+  z-index: 9998; transform: translate(-50%,-50%);
+  transition: all .15s ease-out;
+}
+
+/* PARTICLES */
+#particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+/* MANDALA */
+.mandala-bg {
+  position: fixed; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 800px; height: 800px;
+  opacity: 0.02;
+  animation: rotateSlow 120s linear infinite;
+  pointer-events: none; z-index: 0;
+}
+@keyframes rotateSlow { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+/* ===== NAVBAR ===== */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 48px;
+  height: 68px;
+  background: rgba(10,7,12,0.95);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 100;
+  backdrop-filter: blur(16px);
+}
+.logo {
+  font-family: 'Cinzel', serif;
+  font-size: 18px; font-weight: 900;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  letter-spacing: 2px;
+}
+.nav-right { display: flex; align-items: center; gap: 20px; }
+.nav-streak {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 16px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: 12px; letter-spacing: 1px;
+  color: var(--gold);
+}
+.streak-fire { animation: flicker 1.5s ease-in-out infinite; }
+@keyframes flicker {
+  0%,100% { filter: drop-shadow(0 0 4px #ff9900); }
+  50%      { filter: drop-shadow(0 0 12px #ff6600); }
+}
+.profile-btn {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-dim), rgba(196,92,106,0.1));
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; cursor: none;
+  transition: all .3s;
+}
+.profile-btn:hover { border-color: var(--gold); transform: scale(1.08); box-shadow: 0 0 16px rgba(212,168,67,0.2); }
+
+/* ===== LAYOUT ===== */
+.dashboard-wrap {
+  display: grid;
+  grid-template-columns: 260px 1fr 260px;
+  gap: 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  position: relative; z-index: 1;
+  min-height: calc(100vh - 68px);
+}
+
+/* ===== SIDEBAR LEFT ===== */
+.sidebar-left {
+  display: flex; flex-direction: column; gap: 16px;
+}
+.widget {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 22px;
+  animation: fadeInLeft .6s ease both;
+}
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.widget-title {
+  font-size: 10px; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 16px;
+}
+
+/* Progress Ring */
+.progress-ring-wrap {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.ring-svg { transform: rotate(-90deg); }
+.ring-track { fill: none; stroke: rgba(212,168,67,0.08); stroke-width: 6; }
+.ring-fill {
+  fill: none; stroke-width: 6;
+  stroke: url(#ringGrad);
+  stroke-linecap: round;
+  stroke-dasharray: 251;
+  stroke-dashoffset: 200;
+  transition: stroke-dashoffset 1.5s cubic-bezier(.4,0,.2,1);
+}
+.ring-center {
+  position: absolute;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.ring-wrap { position: relative; display: flex; align-items: center; justify-content: center; }
+.ring-num {
+  font-family: 'Cinzel', serif;
+  font-size: 26px; font-weight: 900;
+  background: linear-gradient(135deg, var(--gold), var(--lotus));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  line-height: 1;
+}
+.ring-label { font-size: 10px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+.ring-desc { font-size: 12px; color: var(--muted); text-align: center; }
+.ring-desc span { color: var(--gold-light); }
+
+/* Chapter Pills */
+.chapter-list { display: flex; flex-direction: column; gap: 8px; }
+.chapter-pill {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 9px 12px;
+  background: rgba(212,168,67,0.04);
+  border: 1px solid rgba(212,168,67,0.08);
+  border-radius: 3px;
+  font-size: 12px; color: var(--muted);
+  cursor: none; transition: all .3s;
+}
+.chapter-pill:hover { border-color: var(--gold); color: var(--gold-light); }
+.chapter-pill.done { color: var(--teal); border-color: rgba(74,184,160,0.3); }
+.ch-badge {
+  font-size: 10px; padding: 2px 8px;
+  border-radius: 100px;
+  background: rgba(212,168,67,0.1);
+  color: var(--gold);
+}
+.ch-badge.done-badge { background: rgba(74,184,160,0.1); color: var(--teal); }
+
+/* ===== CENTER PANEL ===== */
+.center-panel {
+  display: flex; flex-direction: column; gap: 20px;
+}
+
+/* SHLOK CARD */
+.shlok-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  animation: fadeInUp .7s .1s ease both;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.shlok-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--lotus), var(--teal));
+  animation: borderSlide 3s ease-in-out infinite alternate;
+}
+@keyframes borderSlide {
+  from { opacity: 0.6; }
+  to   { opacity: 1; }
+}
+
+.card-header {
+  padding: 20px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(212,168,67,0.06);
+}
+.card-chapter {
+  display: flex; align-items: center; gap: 10px;
+}
+.chapter-tag {
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold); padding: 4px 12px;
+  border: 1px solid var(--border); border-radius: 100px;
+}
+.verse-num {
+  font-family: 'Cinzel', serif;
+  font-size: 13px; color: var(--muted);
+}
+.card-actions { display: flex; gap: 10px; }
+.action-btn {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: rgba(212,168,67,0.05);
+  border: 1px solid rgba(212,168,67,0.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; cursor: none; transition: all .3s;
+}
+.action-btn:hover { background: rgba(212,168,67,0.1); border-color: var(--gold); transform: scale(1.1); }
+.action-btn.liked { background: rgba(196,92,106,0.15); border-color: var(--lotus); }
+
+.card-body { padding: 28px 28px 24px; }
+
+/* Sanskrit */
+.shlok-sanskrit {
+  font-family: 'Tiro Devanagari Sanskrit', serif;
+  font-size: 21px;
+  line-height: 1.8;
+  color: var(--gold-light);
+  text-align: center;
+  padding: 20px;
+  background: rgba(212,168,67,0.03);
+  border: 1px solid rgba(212,168,67,0.08);
+  border-radius: 3px;
+  margin-bottom: 22px;
+  letter-spacing: 0.5px;
+  animation: glowPulse 4s ease-in-out infinite;
+}
+@keyframes glowPulse {
+  0%,100% { text-shadow: 0 0 20px rgba(212,168,67,0.0); }
+  50%      { text-shadow: 0 0 30px rgba(212,168,67,0.25); }
+}
+
+/* Tabs */
+.tabs {
+  display: flex; gap: 0;
+  border-bottom: 1px solid rgba(212,168,67,0.1);
+  margin-bottom: 20px;
+}
+.tab {
+  padding: 9px 20px;
+  font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--muted); border-bottom: 2px solid transparent;
+  cursor: none; transition: all .3s; background: none; border-top: none; border-left: none; border-right: none;
+  font-family: 'Raleway', sans-serif;
+}
+.tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+.tab:hover { color: var(--gold-light); }
+
+.tab-content { display: none; animation: fadeInUp .3s ease; }
+.tab-content.active { display: block; }
+
+.meaning-hindi {
+  font-size: 15px; line-height: 1.9; color: var(--text);
+  padding: 16px 20px;
+  background: rgba(255,255,255,0.02);
+  border-left: 2px solid var(--gold);
+  border-radius: 0 3px 3px 0;
+  margin-bottom: 4px;
+}
+.meaning-english {
+  font-size: 14px; line-height: 1.9; color: var(--text);
+  padding: 16px 20px;
+  background: rgba(255,255,255,0.02);
+  border-left: 2px solid var(--lotus);
+  border-radius: 0 3px 3px 0;
+}
+.example-box {
+  padding: 18px 20px;
+  background: rgba(74,184,160,0.05);
+  border: 1px solid rgba(74,184,160,0.15);
+  border-radius: 3px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text);
+}
+.example-box .ex-tag {
+  display: inline-block;
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 8px;
+}
+
+.card-footer {
+  padding: 18px 28px;
+  border-top: 1px solid rgba(212,168,67,0.06);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px;
+}
+.progress-bar-wrap {
+  flex: 1;
+  height: 3px;
+  background: rgba(212,168,67,0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--lotus));
+  border-radius: 2px;
+  transition: width .8s ease;
+}
+.progress-text { font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+.next-btn {
+  padding: 12px 28px;
+  background: linear-gradient(135deg, var(--gold), #b8892a);
+  color: #000;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 700; font-size: 12px;
+  letter-spacing: 2px; text-transform: uppercase;
+  border: none; border-radius: 2px; cursor: none;
+  transition: all .3s; position: relative; overflow: hidden;
+  white-space: nowrap;
+}
+.next-btn::after {
+  content: ''; position: absolute;
+  top: 50%; left: 50%; width: 0; height: 0;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%; transform: translate(-50%,-50%);
+  transition: width .5s, height .5s;
+}
+.next-btn:hover::after { width: 300px; height: 300px; }
+.next-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(212,168,67,0.3); }
+.next-btn.loading { color: transparent; pointer-events: none; }
+.next-btn.loading::before {
+  content: '';
+  position: absolute; top: 50%; left: 50%;
+  width: 18px; height: 18px;
+  border: 2px solid rgba(0,0,0,0.3);
+  border-top-color: #000;
+  border-radius: 50%;
+  transform: translate(-50%,-50%);
+  animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+/* MOOD CHECK */
+.mood-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 22px 24px;
+  animation: fadeInUp .7s .2s ease both;
+}
+.mood-title { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+.mood-options { display: flex; gap: 10px; flex-wrap: wrap; }
+.mood-btn {
+  padding: 8px 16px;
+  background: rgba(212,168,67,0.04);
+  border: 1px solid rgba(212,168,67,0.1);
+  border-radius: 100px;
+  font-size: 12px; color: var(--muted);
+  cursor: none; transition: all .3s;
+  font-family: 'Raleway', sans-serif;
+}
+.mood-btn:hover { border-color: var(--gold); color: var(--gold); }
+.mood-btn.selected { background: var(--gold-dim); border-color: var(--gold); color: var(--gold-light); }
+
+/* ===== SIDEBAR RIGHT ===== */
+.sidebar-right {
+  display: flex; flex-direction: column; gap: 16px;
+}
+
+/* HISTORY */
+.history-list { display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow-y: auto; }
+.history-list::-webkit-scrollbar { width: 3px; }
+.history-list::-webkit-scrollbar-track { background: transparent; }
+.history-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+.history-item {
+  padding: 10px 12px;
+  background: rgba(212,168,67,0.03);
+  border: 1px solid rgba(212,168,67,0.06);
+  border-radius: 3px;
+  cursor: none; transition: all .3s;
+}
+.history-item:hover { border-color: var(--gold); background: var(--gold-dim); }
+.h-ref { font-size: 11px; color: var(--gold); letter-spacing: 1px; margin-bottom: 4px; }
+.h-preview { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+/* STATS */
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stat-box {
+  padding: 14px; text-align: center;
+  background: rgba(212,168,67,0.03);
+  border: 1px solid rgba(212,168,67,0.08);
+  border-radius: 3px;
+}
+.stat-n {
+  font-family: 'Cinzel', serif; font-size: 24px; font-weight: 900;
+  background: linear-gradient(135deg, var(--gold), var(--lotus));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  line-height: 1; margin-bottom: 4px;
+}
+.stat-l { font-size: 10px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+
+/* QUOTE OF DAY */
+.qod {
+  padding: 20px;
+  background: linear-gradient(135deg, rgba(45,10,10,0.5), rgba(10,6,8,0.8));
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  text-align: center;
+}
+.qod-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+.qod-text { font-size: 12px; line-height: 1.7; color: var(--text); font-style: italic; margin-bottom: 10px; }
+.qod-ref { font-size: 10px; color: var(--muted); letter-spacing: 1px; }
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 30px; left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: rgba(18,12,14,0.97);
+  border: 1px solid var(--border);
+  padding: 12px 24px;
+  border-radius: 2px;
+  font-size: 13px; color: var(--text);
+  z-index: 9990;
+  transition: transform .4s cubic-bezier(.34,1.56,.64,1), opacity .4s;
+  opacity: 0;
+  white-space: nowrap;
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+.toast span { color: var(--gold); }
+
+/* CARD FLIP ANIMATION */
+@keyframes cardFlip {
+  0%   { opacity: 1; transform: rotateY(0deg) scale(1); }
+  40%  { opacity: 0; transform: rotateY(90deg) scale(0.95); }
+  60%  { opacity: 0; transform: rotateY(-90deg) scale(0.95); }
+  100% { opacity: 1; transform: rotateY(0deg) scale(1); }
+}
+.flipping { animation: cardFlip .6s ease forwards; }
+
+/* RIPPLE */
+.ripple {
+  position: fixed; border-radius: 50%;
+  background: rgba(212,168,67,0.1);
+  pointer-events: none;
+  transform: scale(0);
+  animation: rippleOut .8s ease-out forwards;
+  z-index: 50;
+}
+@keyframes rippleOut { to { transform: scale(4); opacity: 0; } }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .dashboard-wrap { grid-template-columns: 1fr; }
+  .sidebar-left, .sidebar-right { display: grid; grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .sidebar-left, .sidebar-right { grid-template-columns: 1fr; }
+  nav { padding: 0 20px; }
+  .dashboard-wrap { padding: 20px 14px; }
+  .card-body { padding: 20px; }
+  .card-header, .card-footer { padding: 16px 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<canvas id="particles"></canvas>
+
+<svg class="mandala-bg" viewBox="0 0 800 800" fill="none">
+  <circle cx="400" cy="400" r="350" stroke="#d4a843" stroke-width="1"/>
+  <circle cx="400" cy="400" r="270" stroke="#d4a843" stroke-width="0.5"/>
+  <circle cx="400" cy="400" r="190" stroke="#d4a843" stroke-width="1"/>
+  <circle cx="400" cy="400" r="110" stroke="#d4a843" stroke-width="0.5"/>
+  <line x1="400" y1="50" x2="400" y2="750" stroke="#d4a843" stroke-width="0.4"/>
+  <line x1="50" y1="400" x2="750" y2="400" stroke="#d4a843" stroke-width="0.4"/>
+  <line x1="152" y1="152" x2="648" y2="648" stroke="#d4a843" stroke-width="0.4"/>
+  <line x1="648" y1="152" x2="152" y2="648" stroke="#d4a843" stroke-width="0.4"/>
+  <polygon points="400,90 695,510 105,510" stroke="#d4a843" stroke-width="0.4" fill="none"/>
+  <polygon points="400,710 695,290 105,290" stroke="#d4a843" stroke-width="0.4" fill="none"/>
+</svg>
+
+<!-- TOAST -->
+<div class="toast" id="toast">🕉 <span id="toastMsg">Shlok saved!</span></div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">🕉 GITA SAAR</div>
+  <div class="nav-right">
+    <div class="nav-streak">
+      <span class="streak-fire">🔥</span>
+      <span id="streakCount">-</span> day streak
+    </div>
+    <div class="profile-btn" onclick="goProfile()" id="profileBtn">🧘</div>
+    <button class="logout-btn" onclick="logout()" title="Logout">🚪</button>
+  </div>
+</nav>
+
+<!-- MAIN DASHBOARD -->
+<div class="dashboard-wrap">
+
+  <!-- ===== LEFT SIDEBAR ===== -->
+  <aside class="sidebar-left">
+
+    <!-- Journey Progress -->
+    <div class="widget" style="animation-delay:0s">
+      <div class="widget-title">Your Journey</div>
+      <div class="progress-ring-wrap">
+        <div class="ring-wrap">
+          <svg class="ring-svg" width="110" height="110" viewBox="0 0 90 90">
+            <defs>
+              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#d4a843"/>
+                <stop offset="100%" stop-color="#c45c6a"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-track" cx="45" cy="45" r="40"/>
+            <circle class="ring-fill" id="ringFill" cx="45" cy="45" r="40"/>
+          </svg>
+          <div class="ring-center" style="position:absolute;">
+            <div class="ring-num" id="readCount">-</div>
+            <div class="ring-label">read</div>
+          </div>
+        </div>
+        <p class="ring-desc">Out of <span>700</span> total shlokas</p>
+      </div>
+    </div>
+
+    <!-- Chapter Progress -->
+    <div class="widget" style="animation-delay:0.1s">
+      <div class="widget-title">Chapters</div>
+      <div class="chapter-list" id="chapterList">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ===== CENTER ===== -->
+  <main class="center-panel">
+
+    <!-- Shlok Card -->
+    <div class="shlok-card" id="shlokCard">
+      <div class="card-header">
+        <div class="card-chapter">
+          <div class="chapter-tag" id="chapterTag">Loading...</div>
+          <div class="verse-num" id="verseNum"></div>
+        </div>
+        <div class="card-actions">
+          <div class="action-btn" id="likeBtn" onclick="toggleLike()" title="Favourite">🤍</div>
+          <div class="action-btn" onclick="shareShlok()" title="Share">🔗</div>
+          <div class="action-btn" id="bookmarkBtn" onclick="toggleBookmark()" title="Save">🔖</div>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <!-- Sanskrit -->
+        <div class="shlok-sanskrit" id="sanskritText">
+          Loading...
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+          <button class="tab active" onclick="switchTab('hindi', this)">हिन्दी</button>
+          <button class="tab" onclick="switchTab('english', this)">English</button>
+          <button class="tab" onclick="switchTab('example', this)">Example</button>
+        </div>
+
+        <div class="tab-content active" id="tab-hindi">
+          <div class="meaning-hindi" id="hindiText">Loading...</div>
+        </div>
+        <div class="tab-content" id="tab-english">
+          <div class="meaning-english" id="englishText">Loading...</div>
+        </div>
+        <div class="tab-content" id="tab-example">
+          <div class="example-box" id="exampleText">
+            <div class="ex-tag">💡 Real Life Application</div>
+            <p>Loading...</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+        </div>
+        <div class="progress-text" id="progressText">- / 700 shlokas</div>
+        <button class="next-btn" id="nextBtn" onclick="nextShlok()">Next Shlok →</button>
+      </div>
+    </div>
+
+    <!-- Mood -->
+    <div class="mood-card">
+      <div class="mood-title">How are you feeling today?</div>
+      <div class="mood-options">
+        <button class="mood-btn" onclick="selectMood(this, '😰 Anxious')">😰 Anxious</button>
+        <button class="mood-btn" onclick="selectMood(this, '😔 Sad')">😔 Sad</button>
+        <button class="mood-btn" onclick="selectMood(this, '😐 Neutral')">😐 Neutral</button>
+        <button class="mood-btn" onclick="selectMood(this, '😊 Hopeful')">😊 Hopeful</button>
+        <button class="mood-btn" onclick="selectMood(this, '🌟 Motivated')">🌟 Motivated</button>
+        <button class="mood-btn" onclick="selectMood(this, '🧘 Peaceful')">🧘 Peaceful</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===== RIGHT SIDEBAR ===== -->
+  <aside class="sidebar-right">
+
+    <!-- Quick Stats -->
+    <div class="widget" style="animation-delay:0.15s">
+      <div class="widget-title">Stats</div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-n" id="totalReadStat">-</div>
+          <div class="stat-l">Read</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-n" id="favStat">-</div>
+          <div class="stat-l">Favorites</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-n" id="streakStat">-</div>
+          <div class="stat-l">Day Streak</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-n" id="chaptersStat">-</div>
+          <div class="stat-l">Chapters</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quote of Day -->
+    <div class="widget qod" style="animation-delay:0.2s">
+      <div class="qod-label">🌅 Thought for Today</div>
+      <p class="qod-text" id="qodText">Loading...</p>
+      <div class="qod-ref" id="qodRef"></div>
+    </div>
+
+    <!-- History -->
+    <div class="widget" style="animation-delay:0.25s">
+      <div class="widget-title">Recent History</div>
+      <div class="history-list" id="historyList">
+        <p style="font-size:12px;color:var(--muted);text-align:center;padding:10px;">Loading history...</p>
+      </div>
+    </div>
+
+  </aside>
+
+</div>
+
+<script>
+// ============================================
+//   GITA WISDOM - DASHBOARD (COMPLETE)
+// ============================================
+
+// ===== CURSOR =====
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+
+document.addEventListener('mousemove', e => {
+  mx=e.clientX; my=e.clientY;
+  cursor.style.left=mx+'px'; cursor.style.top=my+'px';
+});
+
+(function anim(){ 
+  rx+=(mx-rx)*0.12; 
+  ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px'; 
+  ring.style.top=ry+'px'; 
+  requestAnimationFrame(anim); 
+})();
+
+document.querySelectorAll('button,.action-btn,.mood-btn,.profile-btn,.chapter-pill,.history-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ 
+    cursor.style.width='16px'; 
+    cursor.style.height='16px'; 
+    ring.style.width='44px'; 
+    ring.style.height='44px'; 
+  });
+  el.addEventListener('mouseleave',()=>{ 
+    cursor.style.width='10px'; 
+    cursor.style.height='10px'; 
+    ring.style.width='30px'; 
+    ring.style.height='30px'; 
+  });
+});
+
+// ===== RIPPLE =====
+document.addEventListener('click', e=>{
+  const r=document.createElement('div'); 
+  r.className='ripple';
+  const s=70; 
+  r.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-s/2}px;top:${e.clientY-s/2}px`;
+  document.body.appendChild(r); 
+  setTimeout(()=>r.remove(),800);
+});
+
+// ===== PARTICLES =====
+const canvas=document.getElementById('particles'); 
+const ctx=canvas.getContext('2d');
+canvas.width=window.innerWidth; 
+canvas.height=window.innerHeight;
+
+window.addEventListener('resize',()=>{
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+});
+
+const pts=Array.from({length:40},()=>({
+  x:Math.random()*window.innerWidth,
+  y:Math.random()*window.innerHeight,
+  r:Math.random()*1+0.3,
+  vx:(Math.random()-.5)*.2,
+  vy:-Math.random()*.3-.05,
+  a:Math.random()*.3+.05,
+  c:Math.random()>.5?'#d4a843':'#c45c6a'
+}));
+
+(function dp(){ 
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  pts.forEach(p=>{ 
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=p.c;
+    ctx.globalAlpha=p.a;
+    ctx.fill();
+    p.x+=p.vx;
+    p.y+=p.vy;
+    if(p.y<-5){
+      p.y=canvas.height+5;
+      p.x=Math.random()*canvas.width;
+    }
+    if(p.x<-5) p.x=canvas.width+5;
+    if(p.x>canvas.width+5) p.x=-5;
+  });
+  ctx.globalAlpha=1; 
+  requestAnimationFrame(dp); 
+})();
+
+// ===== API CONFIGURATION =====
+const API_BASE_URL = 'https://gita-wisdom-backend.onrender.com/api';
+
+// ===== SHLOKA DATABASE =====
+const SHLOKAS = [
+  {
+    chapter: 2, verse: 47,
+    sanskrit: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।<br>मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥",
+    hindi: "तुम्हारा अधिकार केवल कर्म करने में है, फल में कभी नहीं। कर्म का फल तुम्हारा लक्ष्य न हो, और न ही कर्म न करने में तुम्हारी आसक्ति हो।",
+    english: "You have a right to perform your prescribed duties, but you are not entitled to the fruits of your actions. Never consider yourself the cause of results, nor be attached to inaction.",
+    example: "Jab aap exam ki taiyari karte hain, to apna poora focus preparation par lagaen — result ki tension chhod den. Jo student sirf marks ke liye padhta hai woh dab jata hai; jo sirf seekhne ke liye padhta hai woh aage jaata hai. Yahi Gita ka sandesh hai."
+  },
+  {
+    chapter: 2, verse: 14,
+    sanskrit: "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः।<br>आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत॥",
+    hindi: "हे कुन्तीपुत्र! सुख-दुःख का अनुभव तो इन्द्रियों और विषयों के संपर्क से होता है। ये आते-जाते रहते हैं, इसलिए इन्हें सहन करो।",
+    english: "O son of Kunti, the contact between the senses and sense objects gives rise to fleeting perceptions of happiness and distress. These are non-permanent; they come and go. Bear them patiently.",
+    example: "Agar aapko kisi ne reject kiya — job mein ya relationship mein — toh samjho yeh ek anubhav hai jo guzar jayega. Sukh aur dukh dono temporary hain; ye dono aate hain aur chale jaate hain."
+  },
+  {
+    chapter: 3, verse: 27,
+    sanskrit: "प्रकृतेः क्रियमाणानि गुणैः कर्माणि सर्वशः।<br>अहंकारविमूढात्मा कर्ताहमिति मन्यते॥",
+    hindi: "प्रकृति के गुणों द्वारा सम्पन्न होते हैं सभी कार्य, परन्तु अहंकार से मोहित मनुष्य सोचता है कि 'मैं कर्ता हूँ'।",
+    english: "All actions are performed by the modes of material nature. But a person bewildered by false ego thinks himself to be the doer.",
+    example: "Jab ek team project mein sirf ek banda credit leta hai, yeh ahankaar hai. Gita kehti hai: sab kuch milkar hota hai. Akela aadmi kuch nahi kar sakta bina logon, resources aur halaat ke support ke."
+  },
+  {
+    chapter: 4, verse: 7,
+    sanskrit: "यदा यदा हि धर्मस्य ग्लानिर्भवति भारत।<br>अभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम्॥",
+    hindi: "हे भारत! जब-जब धर्म की हानि होती है और अधर्म बढ़ता है, तब-तब मैं अवतार लेता हूँ।",
+    english: "Whenever there is a decline of righteousness and a rise of unrighteousness, O Bharata, then I send forth Myself.",
+    example: "Jab society mein corruption, injustice ya galat values badhti hain, toh koi na koi hero ya leader uthta hai jo change laata hai. Gandhi, Ambedkar, Nelson Mandela — sab isi tarah aaye."
+  },
+  {
+    chapter: 6, verse: 5,
+    sanskrit: "उद्धरेदात्मनात्मानं नात्मानमवसादयेत्।<br>आत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः॥",
+    hindi: "मनुष्य को चाहिए कि वह अपने मन के द्वारा अपना उद्धार करे, अपना पतन न करे। क्योंकि मन ही मनुष्य का मित्र है और मन ही मनुष्य का शत्रु भी है।",
+    english: "Elevate yourself through the power of your mind and do not degrade yourself, for the mind can be the friend and also the enemy of the self.",
+    example: "Jo log khud se kehte hain 'main kar sakta hoon' — woh uthte hain. Jo khud se kehte hain 'mujhse nahi hoga' — woh gir jaate hain. Aapka strongest dost aur worst enemy dono aapka apna man hai."
+  },
+  {
+    chapter: 9, verse: 22,
+    sanskrit: "अनन्याश्चिन्तयन्तो मां ये जनाः पर्युपासते।<br>तेषां नित्याभियुक्तानां योगक्षेमं वहाम्यहम्॥",
+    hindi: "जो भक्त अनन्य भाव से मेरा चिन्तन करते हुए मेरी उपासना करते हैं, उनका योगक्षेम मैं स्वयं वहन करता हूँ।",
+    english: "For those who worship Me with devotion, meditating on My transcendental form, I carry what they lack and preserve what they have.",
+    example: "Jab aap apne kaam mein puri dedication dete hain — bina kisi shortcut ke — toh universe khud aapke liye raasten kholti hai. Yeh blind faith nahi, yeh focused action ki shakti hai."
+  },
+  {
+    chapter: 18, verse: 66,
+    sanskrit: "सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज।<br>अहं त्वां सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः॥",
+    hindi: "सभी धर्मों को छोड़कर केवल मेरी शरण में आओ। मैं तुम्हें सभी पापों से मुक्त कर दूंगा। शोक मत करो।",
+    english: "Abandon all varieties of religion and just surrender unto Me. I shall deliver you from all sinful reactions. Do not fear.",
+    example: "Jab zindagi mein sab kuch fail ho jata hai, tab ek hi raasta bachta hai — poore bharose ke saath Bhagwan ki sharan. Yeh haar nahi, yeh ultimate jeet hai."
+  }
+];
+
+const QUOTES_OF_DAY = [
+  { text: "The mind is restless, turbulent, strong and unyielding. I consider it as difficult to subdue as the wind.", ref: "— Gita 6.34" },
+  { text: "There is nothing lost or wasted in this life.", ref: "— Gita 2.40" },
+  { text: "For those who have conquered the mind, it is their best friend. For those who have failed to do so, the mind is the greatest enemy.", ref: "— Gita 6.6" },
+  { text: "A person can rise through the efforts of their own mind; or draw themselves down, in the same manner.", ref: "— Gita 6.5" },
+  { text: "Change is the law of the universe. You can be a millionaire in one moment, and a pauper the next.", ref: "— Gita 2.22" },
+  { text: "The soul is never born nor dies at any time.", ref: "— Gita 2.20" },
+  { text: "You have the right to work, but not to the fruit of work.", ref: "— Gita 2.47" },
+];
+
+// ===== STATE =====
+let state = {
+  currentIndex: 0,
+  readCount: 0,
+  favorites: [],
+  bookmarks: [],
+  liked: false,
+  bookmarked: false,
+  history: [],
+  chaptersStarted: new Set(),
+  streak: 0,
+  user: null
+};
+
+// ===== AUTH CHECK =====
+(async function checkAuth() {
+  try {
+    const response = await fetch(`${API_BASE_URL}/auth/me`, {
+      credentials: 'include'
+    });
+    
+    if (!response.ok) {
+      window.location.href = 'login.html';
+      return;
+    }
+    
+    const data = await response.json();
+    
+    if (data.success) {
+      state.user = data.user;
+      document.getElementById('profileBtn').textContent = state.user.name?.charAt(0) || '🧘';
+      
+      // Load user stats
+      await loadUserStats();
+      
+      // Initialize dashboard
+      init();
+    } else {
+      window.location.href = 'login.html';
+    }
+  } catch (error) {
+    console.error('Auth check failed:', error);
+    window.location.href = 'login.html';
+  }
+})();
+
+// ===== LOAD USER STATS =====
+async function loadUserStats() {
+  try {
+    const response = await fetch(`${API_BASE_URL}/user/stats`, {
+      credentials: 'include'
+    });
+    
+    const data = await response.json();
+    
+    if (data.success) {
+      const stats = data.stats;
+      state.readCount = stats.totalRead || 0;
+      state.favorites = stats.totalFavorites || 0;
+      state.bookmarks = stats.totalBookmarks || 0;
+      state.chaptersStarted = new Set(stats.chaptersExplored || []);
+      state.streak = stats.currentStreak || 0;
+      state.history = stats.recentHistory || [];
+      
+      // Update UI with stats
+      updateAllStats();
+    }
+  } catch (error) {
+    console.error('Failed to load stats:', error);
+  }
+}
+
+// ===== UPDATE ALL STATS =====
+function updateAllStats() {
+  document.getElementById('streakCount').textContent = state.streak;
+  document.getElementById('totalReadStat').textContent = state.readCount;
+  document.getElementById('favStat').textContent = state.favorites;
+  document.getElementById('streakStat').textContent = state.streak;
+  document.getElementById('chaptersStat').textContent = state.chaptersStarted.size;
+  
+  updateRing();
+  updateProgressBar();
+  renderHistory();
+  renderChapters();
+}
+
+// ===== INIT =====
+function init() {
+  setQOD();
+  loadShlok(state.currentIndex);
+}
+
+// ===== SET QUOTE OF DAY =====
+function setQOD() {
+  const day = new Date().getDay();
+  const q = QUOTES_OF_DAY[day % QUOTES_OF_DAY.length];
+  document.getElementById('qodText').textContent = '"' + q.text + '"';
+  document.getElementById('qodRef').textContent = q.ref;
+}
+
+// ===== RENDER CHAPTERS =====
+function renderChapters() {
+  const list = document.getElementById('chapterList');
+  const chapters = [
+    { num: 1, name: "Arjuna Vishada Yoga", verses: 47 },
+    { num: 2, name: "Sankhya Yoga", verses: 72 },
+    { num: 3, name: "Karma Yoga", verses: 43 },
+    { num: 4, name: "Jnana Karma Sanyasa Yoga", verses: 42 },
+    { num: 5, name: "Karma Sanyasa Yoga", verses: 29 },
+    { num: 6, name: "Dhyana Yoga", verses: 47 },
+    { num: 7, name: "Jnana Yoga", verses: 30 },
+    { num: 8, name: "Akshara Brahma Yoga", verses: 28 },
+    { num: 9, name: "Raja Vidya Yoga", verses: 34 },
+    { num: 10, name: "Vibhuti Yoga", verses: 42 },
+    { num: 11, name: "Vishwarupa Darshana Yoga", verses: 55 },
+    { num: 12, name: "Bhakti Yoga", verses: 20 },
+    { num: 13, name: "Kshetra Kshetrajna Yoga", verses: 34 },
+    { num: 14, name: "Gunatraya Vibhaga Yoga", verses: 27 },
+    { num: 15, name: "Purushottama Yoga", verses: 20 },
+    { num: 16, name: "Daivasura Sampad Vibhaga Yoga", verses: 24 },
+    { num: 17, name: "Shraddhatraya Vibhaga Yoga", verses: 28 },
+    { num: 18, name: "Moksha Sanyasa Yoga", verses: 78 },
+  ];
+  
+  list.innerHTML = chapters.map(ch => {
+    const done = state.chaptersStarted.has(ch.num);
+    return `<div class="chapter-pill ${done ? 'done' : ''}">
+      <span>Ch.${ch.num} — ${ch.name.split(' ').slice(0,2).join(' ')}</span>
+      <span class="ch-badge ${done ? 'done-badge' : ''}">${done ? '✓' : ch.verses}</span>
+    </div>`;
+  }).join('');
+}
+
+// ===== UPDATE RING =====
+function updateRing() {
+  const pct = Math.min(state.readCount / 700, 1);
+  const circumference = 251;
+  const offset = circumference - (pct * circumference);
+  document.getElementById('ringFill').style.strokeDashoffset = offset;
+  document.getElementById('readCount').textContent = state.readCount;
+}
+
+// ===== UPDATE PROGRESS BAR =====
+function updateProgressBar() {
+  const pct = (state.readCount / 700) * 100;
+  document.getElementById('progressFill').style.width = Math.max(pct, 0.5) + '%';
+  document.getElementById('progressText').textContent = state.readCount + ' / 700 shlokas';
+}
+
+// ===== RENDER HISTORY =====
+function renderHistory() {
+  const list = document.getElementById('historyList');
+  
+  if (state.history.length === 0) {
+    list.innerHTML = '<p style="font-size:12px;color:var(--muted);text-align:center;padding:10px;">No reading history yet</p>';
+    return;
+  }
+  
+  list.innerHTML = state.history.slice(0, 5).map(h =>
+    `<div class="history-item">
+      <div class="h-ref">Chapter ${h.chapter} · Verse ${h.verse}</div>
+      <div class="h-preview">${h.preview || 'Shloka ' + h.verse}</div>
+    </div>`
+  ).join('');
+}
+
+// ===== LOAD SHLOK =====
+function loadShlok(idx) {
+  const s = SHLOKAS[idx % SHLOKAS.length];
+  
+  document.getElementById('chapterTag').textContent = 'Chapter ' + s.chapter;
+  document.getElementById('verseNum').textContent = 'Verse ' + s.verse;
+  document.getElementById('sanskritText').innerHTML = s.sanskrit;
+  document.getElementById('hindiText').innerHTML = s.hindi;
+  document.getElementById('englishText').innerHTML = s.english;
+  document.getElementById('exampleText').innerHTML = `<div class="ex-tag">💡 Real Life Application</div><p>${s.example}</p>`;
+  
+  // Reset to Hindi tab
+  switchTab('hindi', document.querySelectorAll('.tab')[0]);
+  
+  // Check if this shlok is liked/bookmarked
+  checkLikedStatus(s.chapter, s.verse);
+  checkBookmarkStatus(s.chapter, s.verse);
+}
+
+// ===== CHECK LIKED STATUS =====
+async function checkLikedStatus(chapter, verse) {
+  // This would ideally be from API, but we'll maintain in state
+  state.liked = false;
+  document.getElementById('likeBtn').textContent = '🤍';
+  document.getElementById('likeBtn').classList.remove('liked');
+}
+
+// ===== CHECK BOOKMARK STATUS =====
+async function checkBookmarkStatus(chapter, verse) {
+  state.bookmarked = false;
+  document.getElementById('bookmarkBtn').textContent = '🔖';
+}
+
+// ===== NEXT SHLOK =====
+async function nextShlok() {
+  const btn = document.getElementById('nextBtn');
+  btn.classList.add('loading');
+  btn.disabled = true;
+
+  try {
+    const currentShlok = SHLOKAS[state.currentIndex % SHLOKAS.length];
+    
+    // Send progress to backend
+    const response = await fetch(`${API_BASE_URL}/user/next-shlok`, {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ 
+        chapter: currentShlok.chapter, 
+        verse: currentShlok.verse 
+      })
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+      // Update local state
+      state.currentIndex = (state.currentIndex + 1) % SHLOKAS.length;
+      state.readCount = data.totalRead;
+      state.streak = data.streak;
+      
+      const nextShlok = SHLOKAS[state.currentIndex % SHLOKAS.length];
+      
+      // Add to history
+      state.history.unshift({
+        chapter: nextShlok.chapter,
+        verse: nextShlok.verse,
+        preview: nextShlok.sanskrit.replace(/<br>/g, ' ').substring(0, 30) + '...'
+      });
+      
+      if (state.history.length > 10) state.history.pop();
+      
+      state.chaptersStarted.add(nextShlok.chapter);
+
+      // Flip animation
+      const card = document.getElementById('shlokCard');
+      card.classList.add('flipping');
+      setTimeout(() => { card.classList.remove('flipping'); }, 600);
+
+      // Load new shlok and update UI
+      loadShlok(state.currentIndex);
+      updateAllStats();
+      
+      showToast('✨ New shlok loaded!');
+    }
+  } catch (error) {
+    console.error('Next shlok error:', error);
+    showToast('❌ Failed to load next shlok');
+  } finally {
+    btn.classList.remove('loading');
+    btn.disabled = false;
+  }
+}
+
+// ===== SWITCH TAB =====
+function switchTab(name, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+}
+
+// ===== TOGGLE LIKE =====
+async function toggleLike() {
+  const currentShlok = SHLOKAS[state.currentIndex % SHLOKAS.length];
+  
+  try {
+    const response = await fetch(`${API_BASE_URL}/user/favorite`, {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ 
+        chapter: currentShlok.chapter, 
+        verse: currentShlok.verse 
+      })
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+      state.liked = data.action === 'added';
+      const btn = document.getElementById('likeBtn');
+      btn.textContent = state.liked ? '❤️' : '🤍';
+      btn.classList.toggle('liked', state.liked);
+      
+      state.favorites = data.totalFavorites;
+      updateStats();
+      
+      showToast(data.message);
+    }
+  } catch (error) {
+    console.error('Toggle like error:', error);
+    showToast('❌ Failed to update favorite');
+  }
+}
+
+// ===== TOGGLE BOOKMARK =====
+async function toggleBookmark() {
+  const currentShlok = SHLOKAS[state.currentIndex % SHLOKAS.length];
+  
+  try {
+    const response = await fetch(`${API_BASE_URL}/user/bookmark`, {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ 
+        chapter: currentShlok.chapter, 
+        verse: currentShlok.verse 
+      })
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+      state.bookmarked = data.action === 'added';
+      const btn = document.getElementById('bookmarkBtn');
+      btn.textContent = state.bookmarked ? '🔖' : '🔖';
+      btn.style.opacity = state.bookmarked ? '1' : '0.7';
+      
+      showToast(data.message);
+    }
+  } catch (error) {
+    console.error('Toggle bookmark error:', error);
+    showToast('❌ Failed to update bookmark');
+  }
+}
+
+// ===== SHARE SHLOK =====
+function shareShlok() {
+  const s = SHLOKAS[state.currentIndex % SHLOKAS.length];
+  const text = `Chapter ${s.chapter}, Verse ${s.verse} — Bhagavad Gita\n\n${s.sanskrit.replace(/<br>/g, '\n')}\n\n"${s.english}"\n\n🕉 Gita Wisdom App`;
+  
+  if (navigator.share) {
+    navigator.share({
+      title: 'Gita Wisdom',
+      text: text,
+      url: window.location.href
+    }).catch(() => {
+      copyToClipboard(text);
+    });
+  } else {
+    copyToClipboard(text);
+  }
+}
+
+// ===== COPY TO CLIPBOARD =====
+function copyToClipboard(text) {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text);
+    showToast('📋 Copied to clipboard!');
+  } else {
+    showToast('Share: Ch.' + s.chapter + ' V.' + s.verse);
+  }
+}
+
+// ===== SELECT MOOD =====
+async function selectMood(el, mood) {
+  document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  
+  const currentShlok = SHLOKAS[state.currentIndex % SHLOKAS.length];
+  const shlokRef = `Ch.${currentShlok.chapter} · V.${currentShlok.verse}`;
+  
+  try {
+    const response = await fetch(`${API_BASE_URL}/user/mood`, {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ 
+        mood: mood,
+        shlokRef: shlokRef
+      })
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+      showToast('😌 Mood saved: ' + mood);
+    }
+  } catch (error) {
+    console.error('Mood save error:', error);
+    showToast('❌ Failed to save mood');
+  }
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  document.getElementById('toastMsg').textContent = msg;
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+// ===== PROFILE =====
+function goProfile() { 
+  window.location.href = "profile.html"; 
+}
+
+// ===== LOGOUT =====
+async function logout() {
+  try {
+    await fetch(`${API_BASE_URL}/auth/logout`, {
+      method: 'POST',
+      credentials: 'include'
+    });
+    
+    localStorage.clear();
+    window.location.href = 'login.html';
+  } catch (error) {
+    console.error('Logout error:', error);
+    window.location.href = 'login.html';
+  }
+}
+
+// ===== UPDATE STATS DISPLAY =====
+function updateStats() {
+  document.getElementById('favStat').textContent = state.favorites;
+}
+
+console.log('🕉 Gita Wisdom Dashboard Ready - API:', API_BASE_URL);
+</script>
+
+<style>
+/* Add this to your existing styles */
+.logout-btn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 18px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: none;
+  transition: all 0.3s;
+  margin-left: 8px;
+}
+
+.logout-btn:hover {
+  border-color: var(--lotus);
+  color: var(--lotus);
+  transform: translateY(-2px);
+}
+
+.action-btn {
+  transition: all 0.3s;
+}
+
+.action-btn[disabled] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+#bookmarkBtn {
+  transition: all 0.3s;
+}
+</style>
+</body>
+</html>
