@@ -1,21 +1,1049 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Profile — Gita Wisdom</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<title>प्रोफ़ाइल — गीता ज्ञान</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Raleway:wght@300;400;500;600&family=Hind:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
 
-/* Add these styles */
+:root {
+  --gold: #d4a843;
+  --gold-light: #f0c96a;
+  --gold-dim: rgba(212,168,67,0.10);
+  --deep: #07040a;
+  --surface: #0f0a10;
+  --surface2: #150f18;
+  --lotus: #c45c6a;
+  --teal: #4ab8a0;
+  --text: #e8dcc8;
+  --muted: #9a8a72;
+  --border: rgba(212,168,67,0.15);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--deep);
+  color: var(--text);
+  font-family: 'Raleway', 'Hind', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ===== MOBILE OPTIMIZATIONS ===== */
+@media (max-width: 768px) {
+  .cursor, .cursor-ring {
+    display: none !important;
+  }
+  
+  button, .btn-primary, .btn-outline, .btn-danger, .back-btn, .modal-btn, .toggle {
+    min-height: 44px;
+    min-width: 44px;
+    cursor: pointer !important;
+  }
+  
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* ===== CUSTOM CURSOR (Desktop Only) ===== */
+@media (min-width: 769px) {
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: width .3s, height .3s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 30px; height: 30px;
+    border: 1px solid rgba(212,168,67,0.5);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: all .15s ease-out;
+  }
+}
+
+/* ===== PARTICLES ===== */
+#particles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ===== MANDALA BG ===== */
+.mandala-bg {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: min(800px, 150vw);
+  height: min(800px, 150vw);
+  opacity: 0.02;
+  animation: rotateSlow 120s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes rotateSlow {
+  to { transform: translate(-50%,-50%) rotate(360deg); }
+}
+
+/* ===== NAVBAR ===== */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  height: 60px;
+  background: rgba(10,7,12,0.98);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+@media (min-width: 768px) {
+  nav {
+    padding: 0 48px;
+    height: 68px;
+  }
+}
+
+.logo {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(14px, 4vw, 18px);
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: 'Raleway', 'Hind', sans-serif;
+  border-radius: 6px;
+  transition: all .3s;
+  white-space: nowrap;
+}
+
+.back-btn:active {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(212,168,67,0.05);
+}
+
+/* ===== RIPPLE (Desktop only) ===== */
+@media (min-width: 769px) {
+  .ripple {
+    position: fixed;
+    border-radius: 50%;
+    background: rgba(212,168,67,0.1);
+    pointer-events: none;
+    transform: scale(0);
+    animation: rippleOut .8s ease-out forwards;
+    z-index: 50;
+  }
+  
+  @keyframes rippleOut {
+    to { transform: scale(4); opacity: 0; }
+  }
+}
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: rgba(18,12,14,0.98);
+  border: 1px solid var(--border);
+  padding: 12px 24px;
+  border-radius: 100px;
+  font-size: 14px;
+  color: var(--text);
+  z-index: 9990;
+  transition: transform .4s cubic-bezier(.34,1.56,.64,1);
+  opacity: 0;
+  white-space: nowrap;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+@media (max-width: 480px) {
+  .toast {
+    white-space: normal;
+    text-align: center;
+    max-width: 90%;
+    padding: 12px 20px;
+    font-size: 13px;
+    border-radius: 40px;
+  }
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+.toast span {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* ===== PAGE ===== */
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 768px) {
+  .page {
+    padding: 40px 24px 60px;
+  }
+}
+
+/* ===== HERO BANNER ===== */
+.profile-hero {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin-bottom: 24px;
+  animation: fadeInUp .7s ease both;
+  backdrop-filter: blur(10px);
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-cover {
+  height: 120px;
+  background: linear-gradient(135deg, #1a0810 0%, #2d0a1a 30%, #0a0818 60%, #0d1a0a 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .hero-cover {
+    height: 160px;
+  }
+}
+
+.hero-cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(212,168,67,0.15) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 50%, rgba(196,92,106,0.1) 0%, transparent 60%);
+}
+
+.hero-cover-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  background-image: repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%);
+  background-size: 20px 20px;
+}
+
+.hero-cover-om {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 70px;
+  opacity: 0.08;
+  animation: omFloat 6s ease-in-out infinite;
+}
+
+@keyframes omFloat {
+  0%,100% { transform: translateY(-50%) scale(1); }
+  50% { transform: translateY(-55%) scale(1.04); }
+}
+
+.hero-body {
+  background: var(--surface);
+  padding: 0 20px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+}
+
+@media (min-width: 640px) {
+  .hero-body {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 32px 28px;
+  }
+}
+
+.avatar-wrap {
+  margin-top: -40px;
+  position: relative;
+}
+
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2d0a1a, #1a1020);
+  border: 3px solid var(--deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  box-shadow: 0 0 0 2px var(--border), 0 0 30px rgba(212,168,67,0.2);
+  position: relative;
+  overflow: hidden;
+  animation: avatarGlow 4s ease-in-out infinite;
+}
+
+@keyframes avatarGlow {
+  0%,100% { box-shadow: 0 0 0 2px var(--border), 0 0 20px rgba(212,168,67,0.15); }
+  50% { box-shadow: 0 0 0 2px rgba(212,168,67,0.4), 0 0 40px rgba(212,168,67,0.3); }
+}
+
+.avatar-edit {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  transition: transform .3s;
+  cursor: pointer;
+}
+
+.avatar-edit:active {
+  transform: scale(1.1);
+}
+
+.hero-info {
+  flex: 1;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .hero-info {
+    text-align: left;
+    padding-top: 18px;
+  }
+}
+
+.hero-name {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(18px, 5vw, 22px);
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.hero-email {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.hero-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .hero-badges {
+    justify-content: flex-start;
+  }
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 1px solid;
+  transition: all .3s;
+  white-space: nowrap;
+}
+
+.badge-gold {
+  border-color: rgba(212,168,67,0.4);
+  color: var(--gold);
+  background: rgba(212,168,67,0.06);
+}
+
+.badge-lotus {
+  border-color: rgba(196,92,106,0.4);
+  color: var(--lotus);
+  background: rgba(196,92,106,0.06);
+}
+
+.badge-teal {
+  border-color: rgba(74,184,160,0.4);
+  color: var(--teal);
+  background: rgba(74,184,160,0.06);
+}
+
+.hero-actions {
+  display: flex;
+  gap: 10px;
+  padding-top: 8px;
+  width: 100%;
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .hero-actions {
+    width: auto;
+    padding-top: 14px;
+  }
+}
+
+.btn-primary, .btn-outline {
+  padding: 10px 18px;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 6px;
+  transition: all .3s;
+  flex: 1;
+  max-width: 140px;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), #b8892a);
+  color: #000;
+  box-shadow: 0 4px 15px rgba(212,168,67,0.2);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.btn-outline:active {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(212,168,67,0.05);
+}
+
+/* ===== STATS ROW ===== */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+@media (min-width: 480px) {
+  .stats-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .stats-row {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+  }
+}
+
+.stat-tile {
+  padding: 12px 8px;
+  text-align: center;
+  background: rgba(212,168,67,0.03);
+  border: 1px solid rgba(212,168,67,0.08);
+  border-radius: 8px;
+  transition: all .3s;
+  cursor: pointer;
+}
+
+.stat-tile:active {
+  border-color: var(--gold);
+  background: var(--gold-dim);
+}
+
+.stat-num {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(20px, 5vw, 28px);
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--gold), var(--lotus));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-lbl {
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ===== PROFILE GRID ===== */
+.profile-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (min-width: 900px) {
+  .profile-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+}
+
+/* ===== SECTION CARD ===== */
+.section-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  animation: fadeInUp .7s ease both;
+  backdrop-filter: blur(10px);
+}
+
+.card-head {
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(212,168,67,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-head-title {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.card-head-action {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  transition: color .3s;
+  padding: 6px 8px;
+  cursor: pointer;
+}
+
+.card-head-action:active {
+  color: var(--gold);
+}
+
+.card-body {
+  padding: 18px;
+}
+
+/* ===== INFO LIST ===== */
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.info-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(212,168,67,0.05);
+  gap: 8px;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.info-label {
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  min-width: 90px;
+}
+
+.info-value {
+  font-size: 13px;
+  color: var(--text);
+  text-align: right;
+  word-break: break-word;
+  flex: 1;
+}
+
+.info-value.editable {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-family: 'Raleway', sans-serif;
+  font-size: 14px;
+  transition: all .3s;
+  text-align: right;
+  width: 100%;
+  cursor: text;
+}
+
+.info-value.editable:focus {
+  border-color: var(--gold);
+  background: rgba(212,168,67,0.04);
+}
+
+/* ===== PROGRESS RING ===== */
+.big-ring-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+}
+
+.big-ring-pos {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  height: 140px;
+}
+
+.big-ring-svg {
+  transform: rotate(-90deg);
+  width: 100%;
+  height: 100%;
+}
+
+.big-ring-track {
+  fill: none;
+  stroke: rgba(212,168,67,0.06);
+  stroke-width: 8;
+}
+
+.big-ring-fill {
+  fill: none;
+  stroke-width: 8;
+  stroke: url(#bigGrad);
+  stroke-linecap: round;
+  stroke-dasharray: 628;
+  stroke-dashoffset: 625;
+  transition: stroke-dashoffset 2s cubic-bezier(.4,0,.2,1) 0.5s;
+}
+
+.big-ring-center {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.big-num {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(32px, 8vw, 38px);
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--gold), var(--lotus));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+}
+
+.big-sub {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.big-ring-desc {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.big-ring-desc strong {
+  color: var(--gold-light);
+}
+
+/* ===== CHAPTER GRID ===== */
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.ch-tile {
+  padding: 10px 6px;
+  text-align: center;
+  background: rgba(212,168,67,0.03);
+  border: 1px solid rgba(212,168,67,0.07);
+  border-radius: 6px;
+  transition: all .3s;
+  cursor: pointer;
+}
+
+.ch-tile:active {
+  border-color: var(--gold);
+  background: rgba(212,168,67,0.06);
+}
+
+.ch-tile.active {
+  border-color: rgba(74,184,160,0.4);
+  background: rgba(74,184,160,0.05);
+}
+
+.ch-num {
+  font-family: 'Cinzel', serif;
+  font-size: 16px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.ch-tile.active .ch-num {
+  color: var(--teal);
+}
+
+.ch-name {
+  font-size: 8px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.ch-tile.active .ch-name {
+  color: rgba(74,184,160,0.7);
+}
+
+/* ===== ACHIEVEMENT GRID ===== */
+.achiev-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.achiev-card {
+  padding: 14px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  background: rgba(212,168,67,0.03);
+  border: 1px solid rgba(212,168,67,0.08);
+  border-radius: 8px;
+  transition: all .4s;
+  cursor: pointer;
+}
+
+.achiev-card:active {
+  border-color: var(--gold);
+  background: var(--gold-dim);
+}
+
+.achiev-card.locked {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+
+.achiev-icon {
+  font-size: 24px;
+}
+
+.achiev-name {
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.achiev-desc {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+/* ===== STREAK CALENDAR ===== */
+.streak-row {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.streak-day {
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  color: var(--muted);
+  background: rgba(212,168,67,0.03);
+  border: 1px solid rgba(212,168,67,0.06);
+  transition: all .3s;
+}
+
+.streak-day.read {
+  background: rgba(212,168,67,0.15);
+  border-color: rgba(212,168,67,0.3);
+  color: var(--gold);
+}
+
+.streak-day.today {
+  border-color: var(--gold);
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+.streak-legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.leg-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.leg-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+/* ===== MOOD HISTORY ===== */
+.mood-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mood-entry {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: rgba(212,168,67,0.03);
+  border: 1px solid rgba(212,168,67,0.06);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.mood-entry:active {
+  border-color: var(--gold);
+  background: var(--gold-dim);
+}
+
+.mood-emoji {
+  font-size: 20px;
+  min-width: 32px;
+  text-align: center;
+}
+
+.mood-info {
+  flex: 1;
+}
+
+.mood-name {
+  font-size: 12px;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.mood-date {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.mood-shlok {
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 1px;
+  white-space: nowrap;
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ===== SETTINGS TOGGLE ===== */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(212,168,67,0.05);
+  gap: 12px;
+}
+
+.toggle-row:last-child {
+  border-bottom: none;
+}
+
+.toggle-info {
+  flex: 1;
+}
+
+.toggle-info .t-title {
+  font-size: 13px;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+
+.toggle-info .t-sub {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.toggle {
+  width: 44px;
+  height: 24px;
+  background: rgba(212,168,67,0.1);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  position: relative;
+  transition: all .3s;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.toggle.on {
+  background: linear-gradient(135deg, var(--gold), #b8892a);
+  border-color: var(--gold);
+}
+
+.toggle::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform .3s;
+}
+
+.toggle.on::after {
+  transform: translateX(20px);
+}
+
+/* ===== DANGER ZONE ===== */
+.danger-zone {
+  padding: 18px 18px;
+  border-top: 1px solid rgba(196,92,106,0.1);
+}
+
+.btn-danger {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  border: 1px solid rgba(196,92,106,0.3);
+  color: var(--lotus);
+  font-family: 'Raleway', 'Hind', sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-radius: 6px;
+  transition: all .3s;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.btn-danger:active {
+  background: rgba(196,92,106,0.1);
+  border-color: var(--lotus);
+}
+
+/* ===== MODAL ===== */
 .modal-overlay {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(10,6,8,0.95);
-  backdrop-filter: blur(8px);
+  background: rgba(10,6,8,0.98);
+  backdrop-filter: blur(10px);
   z-index: 9999;
   display: flex;
   align-items: center;
@@ -23,6 +1051,7 @@
   opacity: 0;
   visibility: hidden;
   transition: all 0.3s;
+  padding: 16px;
 }
 
 .modal-overlay.show {
@@ -33,10 +1062,10 @@
 .modal-content {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 40px;
+  border-radius: 16px;
+  padding: 32px 24px;
   max-width: 400px;
-  width: 90%;
+  width: 100%;
   text-align: center;
   animation: modalPop 0.3s ease;
 }
@@ -54,33 +1083,36 @@
 
 .modal-title {
   font-family: 'Cinzel', serif;
-  font-size: 24px;
+  font-size: 22px;
   color: #fff;
-  margin-bottom: 15px;
+  margin-bottom: 12px;
 }
 
 .modal-message {
   color: var(--muted);
   line-height: 1.6;
-  margin-bottom: 30px;
+  margin-bottom: 24px;
+  font-size: 14px;
 }
 
 .modal-actions {
   display: flex;
-  gap: 15px;
+  gap: 12px;
   justify-content: center;
+  flex-wrap: wrap;
 }
 
 .modal-btn {
-  padding: 10px 30px;
-  font-family: 'Raleway', sans-serif;
+  padding: 12px 24px;
+  font-family: 'Raleway', 'Hind', sans-serif;
   font-size: 13px;
-  letter-spacing: 2px;
+  letter-spacing: 1px;
   text-transform: uppercase;
   border: none;
-  border-radius: 2px;
-  cursor: none;
+  border-radius: 6px;
   transition: all 0.3s;
+  min-width: 120px;
+  cursor: pointer;
 }
 
 .modal-btn.cancel {
@@ -89,7 +1121,7 @@
   color: var(--muted);
 }
 
-.modal-btn.cancel:hover {
+.modal-btn.cancel:active {
   border-color: var(--gold);
   color: var(--gold);
 }
@@ -100,372 +1132,86 @@
   font-weight: 600;
 }
 
-.modal-btn.confirm:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(196,92,106,0.3);
+.modal-btn.confirm:active {
+  transform: scale(0.97);
+  box-shadow: 0 4px 15px rgba(196,92,106,0.3);
 }
 
+/* ===== DIVIDER ===== */
+.divider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 12px;
+}
+
+.div-line {
+  flex: 1;
+  height: 1px;
+  background: rgba(212,168,67,0.06);
+}
+
+.div-text {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ===== PASSWORD HINT ===== */
 .password-hint {
   border-top: 1px solid var(--border);
   padding-top: 10px;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 10px;
 }
 
-.btn-danger {
-  margin-bottom: 5px;
-}
-
-:root {
-  --gold: #d4a843;
-  --gold-light: #f0c96a;
-  --gold-dim: rgba(212,168,67,0.10);
-  --deep: #07040a;
-  --surface: #0f0a10;
-  --surface2: #150f18;
-  --lotus: #c45c6a;
-  --teal: #4ab8a0;
-  --text: #e8dcc8;
-  --muted: #8a7a6a;
-  --border: rgba(212,168,67,0.15);
-}
-* { margin:0; padding:0; box-sizing:border-box; }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--deep);
-  color: var(--text);
-  font-family: 'Raleway', sans-serif;
-  min-height: 100vh;
-  overflow-x: hidden;
-  cursor: none;
-}
-
-/* CURSOR */
-.cursor { width:10px; height:10px; background:var(--gold); border-radius:50%; position:fixed; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:width .3s,height .3s; mix-blend-mode:difference; }
-.cursor-ring { width:30px; height:30px; border:1px solid rgba(212,168,67,0.5); border-radius:50%; position:fixed; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:all .15s ease-out; }
-
-/* PARTICLES */
-#particles { position:fixed; inset:0; z-index:0; pointer-events:none; }
-
-/* MANDALA */
-.mandala-bg { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); width:800px; height:800px; opacity:0.02; animation:rotateSlow 120s linear infinite; pointer-events:none; z-index:0; }
-@keyframes rotateSlow { to { transform:translate(-50%,-50%) rotate(360deg); } }
-
-/* NAVBAR */
-nav {
-  display:flex; justify-content:space-between; align-items:center;
-  padding:0 48px; height:68px;
-  background:rgba(10,7,12,0.95);
-  border-bottom:1px solid var(--border);
-  position:sticky; top:0; z-index:100;
-  backdrop-filter:blur(16px);
-}
-.logo { font-family:'Cinzel',serif; font-size:18px; font-weight:900; background:linear-gradient(135deg,var(--gold),var(--gold-light)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; letter-spacing:2px; cursor:none; }
-.back-btn {
-  display:flex; align-items:center; gap:8px;
-  padding:9px 20px; font-size:12px; letter-spacing:2px; text-transform:uppercase;
-  background:transparent; border:1px solid var(--border); color:var(--muted);
-  font-family:'Raleway',sans-serif; cursor:none; border-radius:2px;
-  transition:all .3s;
-}
-.back-btn:hover { border-color:var(--gold); color:var(--gold); }
-
-/* RIPPLE */
-.ripple { position:fixed; border-radius:50%; background:rgba(212,168,67,0.1); pointer-events:none; transform:scale(0); animation:rippleOut .8s ease-out forwards; z-index:50; }
-@keyframes rippleOut { to { transform:scale(4); opacity:0; } }
-
-/* TOAST */
-.toast { position:fixed; bottom:30px; left:50%; transform:translateX(-50%) translateY(80px); background:rgba(18,12,14,0.97); border:1px solid var(--border); padding:12px 24px; border-radius:2px; font-size:13px; color:var(--text); z-index:9990; transition:transform .4s cubic-bezier(.34,1.56,.64,1),opacity .4s; opacity:0; white-space:nowrap; }
-.toast.show { transform:translateX(-50%) translateY(0); opacity:1; }
-.toast span { color:var(--gold); }
-
-/* PAGE */
-.page { max-width:1100px; margin:0 auto; padding:40px 24px 60px; position:relative; z-index:1; }
-
-/* HERO BANNER */
-.profile-hero {
-  position:relative; border-radius:4px; overflow:hidden;
-  border:1px solid var(--border); margin-bottom:28px;
-  animation:fadeInUp .7s ease both;
-}
-@keyframes fadeInUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
-
-.hero-cover {
-  height:160px;
-  background:linear-gradient(135deg, #1a0810 0%, #2d0a1a 30%, #0a0818 60%, #0d1a0a 100%);
-  position:relative; overflow:hidden;
-}
-.hero-cover::before {
-  content:'';
-  position:absolute; inset:0;
-  background: radial-gradient(ellipse at 30% 50%, rgba(212,168,67,0.15) 0%, transparent 60%),
-              radial-gradient(ellipse at 70% 50%, rgba(196,92,106,0.1) 0%, transparent 60%);
-}
-.hero-cover-pattern {
-  position:absolute; inset:0; opacity:0.06;
-  background-image: repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%);
-  background-size: 20px 20px;
-}
-.hero-cover-om {
-  position:absolute; right:40px; top:50%; transform:translateY(-50%);
-  font-size:100px; opacity:0.08;
-  animation:omFloat 6s ease-in-out infinite;
-}
-@keyframes omFloat { 0%,100%{transform:translateY(-50%) scale(1)} 50%{transform:translateY(-55%) scale(1.04)} }
-
-.hero-body {
-  background:var(--surface); padding:0 32px 28px;
-  display:flex; align-items:flex-end; justify-content:space-between;
-  flex-wrap:wrap; gap:16px;
-}
-.avatar-wrap { margin-top:-44px; position:relative; }
-.avatar {
-  width:88px; height:88px; border-radius:50%;
-  background:linear-gradient(135deg,#2d0a1a,#1a1020);
-  border:3px solid var(--deep);
-  display:flex; align-items:center; justify-content:center;
-  font-size:40px;
-  box-shadow: 0 0 0 2px var(--border), 0 0 30px rgba(212,168,67,0.2);
-  position:relative; overflow:hidden;
-  animation:avatarGlow 4s ease-in-out infinite;
-}
-@keyframes avatarGlow {
-  0%,100%{box-shadow:0 0 0 2px var(--border),0 0 20px rgba(212,168,67,0.15)}
-  50%    {box-shadow:0 0 0 2px rgba(212,168,67,0.4),0 0 40px rgba(212,168,67,0.3)}
-}
-.avatar-edit {
-  position:absolute; bottom:0; right:0;
-  width:26px; height:26px; border-radius:50%;
-  background:var(--gold); border:2px solid var(--deep);
-  display:flex; align-items:center; justify-content:center;
-  font-size:12px; cursor:none; transition:transform .3s;
-}
-.avatar-edit:hover { transform:scale(1.15); }
-
-.hero-info { flex:1; padding-top:18px; }
-.hero-name { font-family:'Cinzel',serif; font-size:22px; font-weight:900; color:#fff; margin-bottom:4px; }
-.hero-email { font-size:13px; color:var(--muted); margin-bottom:10px; }
-.hero-badges { display:flex; gap:8px; flex-wrap:wrap; }
-.badge {
-  display:inline-flex; align-items:center; gap:5px;
-  padding:4px 12px; border-radius:100px;
-  font-size:10px; letter-spacing:2px; text-transform:uppercase;
-  border:1px solid; transition:all .3s;
-}
-.badge-gold   { border-color:rgba(212,168,67,0.4); color:var(--gold);  background:rgba(212,168,67,0.06); }
-.badge-lotus  { border-color:rgba(196,92,106,0.4); color:var(--lotus); background:rgba(196,92,106,0.06); }
-.badge-teal   { border-color:rgba(74,184,160,0.4);  color:var(--teal);  background:rgba(74,184,160,0.06); }
-
-.hero-actions { display:flex; gap:10px; padding-top:14px; }
-.btn-primary {
-  padding:10px 24px;
-  background:linear-gradient(135deg,var(--gold),#b8892a);
-  color:#000; font-family:'Raleway',sans-serif;
-  font-weight:700; font-size:12px; letter-spacing:2px; text-transform:uppercase;
-  border:none; border-radius:2px; cursor:none; transition:all .3s; position:relative; overflow:hidden;
-}
-.btn-primary::after { content:''; position:absolute; top:50%; left:50%; width:0; height:0; background:rgba(255,255,255,0.2); border-radius:50%; transform:translate(-50%,-50%); transition:width .5s,height .5s; }
-.btn-primary:hover::after { width:300px; height:300px; }
-.btn-primary:hover { transform:translateY(-2px); box-shadow:0 10px 28px rgba(212,168,67,0.3); }
-.btn-outline {
-  padding:10px 22px;
-  background:transparent; color:var(--muted);
-  border:1px solid var(--border);
-  font-family:'Raleway',sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase;
-  border-radius:2px; cursor:none; transition:all .3s;
-}
-.btn-outline:hover { border-color:var(--gold); color:var(--gold); }
-
-/* GRID */
-.profile-grid {
-  display:grid;
-  grid-template-columns:320px 1fr;
-  gap:22px;
-  align-items:start;
-}
-
-/* SECTION CARD */
-.section-card {
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:4px;
-  overflow:hidden;
-  animation:fadeInUp .7s ease both;
-}
-.section-card:nth-child(1){animation-delay:.05s}
-.section-card:nth-child(2){animation-delay:.10s}
-.section-card:nth-child(3){animation-delay:.15s}
-.section-card:nth-child(4){animation-delay:.20s}
-.section-card:nth-child(5){animation-delay:.25s}
-
-.card-head {
-  padding:16px 22px;
-  border-bottom:1px solid rgba(212,168,67,0.06);
-  display:flex; align-items:center; justify-content:space-between;
-}
-.card-head-title { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); }
-.card-head-action { font-size:11px; color:var(--muted); letter-spacing:1px; cursor:none; transition:color .3s; }
-.card-head-action:hover { color:var(--gold); }
-.card-body { padding:22px; }
-
-/* STATS ROW */
-.stats-row { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:22px; }
-.stat-tile {
-  padding:16px 12px; text-align:center;
-  background:rgba(212,168,67,0.03);
-  border:1px solid rgba(212,168,67,0.08); border-radius:3px;
-  transition:all .3s;
-}
-.stat-tile:hover { border-color:var(--gold); background:var(--gold-dim); }
-.stat-num { font-family:'Cinzel',serif; font-size:28px; font-weight:900; background:linear-gradient(135deg,var(--gold),var(--lotus)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; line-height:1; margin-bottom:5px; }
-.stat-lbl { font-size:10px; color:var(--muted); letter-spacing:2px; text-transform:uppercase; }
-
-/* INFO LIST */
-.info-list { display:flex; flex-direction:column; gap:14px; }
-.info-row { display:flex; align-items:center; justify-content:space-between; padding-bottom:14px; border-bottom:1px solid rgba(212,168,67,0.05); }
-.info-row:last-child { border-bottom:none; padding-bottom:0; }
-.info-label { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); }
-.info-value { font-size:13px; color:var(--text); text-align:right; }
-.info-value.editable {
-  padding:5px 10px; border-radius:2px; cursor:none;
-  border:1px solid transparent; outline:none;
-  background:transparent; color:var(--text);
-  font-family:'Raleway',sans-serif; font-size:13px;
-  transition:all .3s; text-align:right;
-}
-.info-value.editable:focus { border-color:var(--gold); background:rgba(212,168,67,0.04); }
-
-/* PROGRESS RING */
-.big-ring-wrap { display:flex; flex-direction:column; align-items:center; gap:14px; padding:10px 0; }
-.big-ring-svg { transform:rotate(-90deg); }
-.big-ring-track { fill:none; stroke:rgba(212,168,67,0.06); stroke-width:8; }
-.big-ring-fill { fill:none; stroke-width:8; stroke:url(#bigGrad); stroke-linecap:round; stroke-dasharray:628; stroke-dashoffset:625; transition:stroke-dashoffset 2s cubic-bezier(.4,0,.2,1) 0.5s; }
-.big-ring-center { position:absolute; display:flex; flex-direction:column; align-items:center; justify-content:center; }
-.big-ring-pos { position:relative; display:flex; align-items:center; justify-content:center; }
-.big-num { font-family:'Cinzel',serif; font-size:38px; font-weight:900; background:linear-gradient(135deg,var(--gold),var(--lotus)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; line-height:1; }
-.big-sub { font-size:11px; color:var(--muted); letter-spacing:2px; text-transform:uppercase; }
-.big-ring-desc { font-size:13px; color:var(--muted); text-align:center; line-height:1.6; }
-.big-ring-desc strong { color:var(--gold-light); }
-
-/* CHAPTER GRID */
-.chapter-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
-.ch-tile {
-  padding:12px 10px; text-align:center;
-  background:rgba(212,168,67,0.03);
-  border:1px solid rgba(212,168,67,0.07);
-  border-radius:3px; cursor:none; transition:all .3s;
-}
-.ch-tile:hover { border-color:var(--gold); }
-.ch-tile.active { border-color:rgba(74,184,160,0.4); background:rgba(74,184,160,0.05); }
-.ch-num { font-family:'Cinzel',serif; font-size:18px; color:var(--muted); margin-bottom:4px; }
-.ch-tile.active .ch-num { color:var(--teal); }
-.ch-name { font-size:9px; letter-spacing:1px; text-transform:uppercase; color:var(--muted); line-height:1.4; }
-.ch-tile.active .ch-name { color:rgba(74,184,160,0.7); }
-
-/* ACHIEVEMENT GRID */
-.achiev-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
-.achiev-card {
-  padding:16px; display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center;
-  background:rgba(212,168,67,0.03); border:1px solid rgba(212,168,67,0.08); border-radius:3px;
-  transition:all .4s;
-}
-.achiev-card:hover { border-color:var(--gold); background:var(--gold-dim); }
-.achiev-card.locked { opacity:0.35; filter:grayscale(1); }
-.achiev-icon { font-size:28px; }
-.achiev-name { font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--gold-light); }
-.achiev-desc { font-size:11px; color:var(--muted); line-height:1.4; }
-
-/* STREAK CALENDAR */
-.streak-row { display:flex; gap:4px; flex-wrap:wrap; }
-.streak-day {
-  width:28px; height:28px; border-radius:3px;
-  display:flex; align-items:center; justify-content:center;
-  font-size:9px; color:var(--muted);
-  background:rgba(212,168,67,0.03);
-  border:1px solid rgba(212,168,67,0.06);
-  transition:all .3s;
-}
-.streak-day.read { background:rgba(212,168,67,0.15); border-color:rgba(212,168,67,0.3); color:var(--gold); }
-.streak-day.today { border-color:var(--gold); color:var(--gold-light); font-weight:600; }
-.streak-legend { display:flex; align-items:center; gap:16px; margin-top:14px; }
-.leg-item { display:flex; align-items:center; gap:6px; font-size:10px; color:var(--muted); letter-spacing:1px; }
-.leg-dot { width:12px; height:12px; border-radius:2px; }
-
-/* MOOD HISTORY */
-.mood-timeline { display:flex; flex-direction:column; gap:10px; }
-.mood-entry { display:flex; align-items:center; gap:14px; padding:10px 14px; background:rgba(212,168,67,0.03); border:1px solid rgba(212,168,67,0.06); border-radius:3px; }
-.mood-emoji { font-size:22px; }
-.mood-info { flex:1; }
-.mood-name { font-size:12px; color:var(--text); margin-bottom:2px; }
-.mood-date { font-size:10px; color:var(--muted); letter-spacing:1px; }
-.mood-shlok { font-size:11px; color:var(--gold); letter-spacing:1px; }
-
-/* SETTINGS TOGGLE */
-.toggle-row { display:flex; align-items:center; justify-content:space-between; padding:12px 0; border-bottom:1px solid rgba(212,168,67,0.05); }
-.toggle-row:last-child { border-bottom:none; }
-.toggle-info .t-title { font-size:13px; color:var(--text); margin-bottom:3px; }
-.toggle-info .t-sub   { font-size:11px; color:var(--muted); }
-.toggle {
-  width:44px; height:24px; background:rgba(212,168,67,0.1);
-  border:1px solid var(--border); border-radius:100px;
-  position:relative; cursor:none; transition:all .3s;
-}
-.toggle.on { background:linear-gradient(135deg,var(--gold),#b8892a); border-color:var(--gold); }
-.toggle::after {
-  content:''; position:absolute; top:3px; left:3px;
-  width:16px; height:16px; border-radius:50%;
-  background:#fff; transition:transform .3s;
-}
-.toggle.on::after { transform:translateX(20px); }
-
-/* DANGER ZONE */
-.danger-zone { padding:18px 22px; border-top:1px solid rgba(196,92,106,0.1); }
-.btn-danger {
-  width:100%; padding:11px; background:transparent;
-  border:1px solid rgba(196,92,106,0.3); color:var(--lotus);
-  font-family:'Raleway',sans-serif; font-size:12px; letter-spacing:2px; text-transform:uppercase;
-  border-radius:2px; cursor:none; transition:all .3s;
-}
-.btn-danger:hover { background:rgba(196,92,106,0.1); border-color:var(--lotus); }
-
-/* DIVIDER */
-.divider-row { display:flex; align-items:center; gap:14px; margin:18px 0 14px; }
-.div-line { flex:1; height:1px; background:rgba(212,168,67,0.06); }
-.div-text { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); }
-
-@media(max-width:900px){
-  .profile-grid { grid-template-columns:1fr; }
-  .stats-row { grid-template-columns:repeat(3,1fr); }
-  nav { padding:0 20px; }
-  .page { padding:24px 14px 50px; }
-  .hero-body { padding:0 20px 22px; }
-}
-@media(max-width:480px){
-  .stats-row { grid-template-columns:repeat(2,1fr); }
-  .achiev-grid { grid-template-columns:repeat(2,1fr); }
-  .chapter-grid { grid-template-columns:repeat(3,1fr); }
-  .hero-actions { flex-wrap:wrap; }
+/* ===== SAFE AREA ===== */
+@supports (padding: max(0px)) {
+  nav {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+  
+  .page {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+    padding-bottom: max(40px, env(safe-area-inset-bottom));
+  }
+  
+  .toast {
+    bottom: max(20px, env(safe-area-inset-bottom));
+  }
 }
 </style>
 </head>
 <body>
 
+<!-- CURSOR -->
 <div class="cursor" id="cursor"></div>
 <div class="cursor-ring" id="cursorRing"></div>
-<canvas id="particles"></canvas>
-<div class="toast" id="toast"><span id="toastMsg">Saved!</span></div>
 
-<!-- Confirmation Modal (Add this) -->
+<!-- PARTICLES -->
+<canvas id="particles"></canvas>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span id="toastMsg">सहेजा गया!</span></div>
+
+<!-- CONFIRMATION MODAL -->
 <div class="modal-overlay" id="confirmModal">
   <div class="modal-content">
     <div class="modal-om">🕉</div>
-    <h3 class="modal-title" id="modalTitle">Are you sure?</h3>
-    <p class="modal-message" id="modalMessage">This action cannot be undone.</p>
+    <h3 class="modal-title" id="modalTitle">पक्का?</h3>
+    <p class="modal-message" id="modalMessage">यह क्रिया वापस नहीं की जा सकती।</p>
     <div class="modal-actions">
-      <button class="modal-btn cancel" onclick="hideModal()">Cancel</button>
-      <button class="modal-btn confirm" id="modalConfirmBtn">Confirm</button>
+      <button class="modal-btn cancel" onclick="hideModal()">रद्द करें</button>
+      <button class="modal-btn confirm" id="modalConfirmBtn">पक्का</button>
     </div>
   </div>
 </div>
 
+<!-- MANDALA BG -->
 <svg class="mandala-bg" viewBox="0 0 800 800" fill="none">
   <circle cx="400" cy="400" r="350" stroke="#d4a843" stroke-width="1"/>
   <circle cx="400" cy="400" r="270" stroke="#d4a843" stroke-width=".5"/>
@@ -481,14 +1227,14 @@ nav {
 
 <!-- NAVBAR -->
 <nav>
-  <div class="logo" onclick="window.location.href='dashboard.html'">🕉 GITA WISDOM</div>
-  <button class="back-btn" onclick="window.location.href='dashboard.html'">← Back to Dashboard</button>
+  <div class="logo" onclick="window.location.href='dashboard.html'">🕉 गीता ज्ञान</div>
+  <button class="back-btn" onclick="window.location.href='dashboard.html'">← BACK</button>
 </nav>
 
-<!-- PAGE -->
+<!-- MAIN PAGE -->
 <div class="page">
 
-  <!-- HERO BANNER -->
+  <!-- PROFILE HERO -->
   <div class="profile-hero">
     <div class="hero-cover">
       <div class="hero-cover-pattern"></div>
@@ -497,169 +1243,150 @@ nav {
     <div class="hero-body">
       <div class="avatar-wrap">
         <div class="avatar" id="avatarDisplay">🧘</div>
-        <div class="avatar-edit" onclick="triggerAvatarUpload()" title="Change avatar">✏️</div>
-        <input type="file" id="avatarUpload" accept="image/*" style="display:none" onchange="uploadAvatar(this)">
+        <div class="avatar-edit" onclick="triggerAvatarUpload()" title="बदलें">✏️</div>
+        <input type="file" id="avatarUpload" accept="image/*" style="display:none">
       </div>
       <div class="hero-info">
-        <div class="hero-name" id="heroName">Loading...</div>
-        <div class="hero-email" id="heroEmail">Loading...</div>
+        <div class="hero-name" id="heroName">लोड हो रहा...</div>
+        <div class="hero-email" id="heroEmail">लोड हो रहा...</div>
         <div class="hero-badges" id="heroBadges">
-          <span class="badge badge-gold">🏅 Loading...</span>
+          <span class="badge badge-gold">🏅 LOADING...</span>
         </div>
       </div>
       <div class="hero-actions">
-        <button class="btn-primary" onclick="saveProfile()">Save Changes</button>
-        <button class="btn-outline" onclick="window.location.href='dashboard.html'">Dashboard</button>
+        <button class="btn-primary" onclick="saveProfile()">SAVE</button>
+        <button class="btn-outline" onclick="window.location.href='dashboard.html'">DASHBOARD</button>
       </div>
     </div>
   </div>
 
   <!-- STATS ROW -->
-  <div class="stats-row" style="margin-bottom:22px; animation:fadeInUp .7s .05s ease both; opacity:0; animation-fill-mode:both;">
-    <div class="stat-tile">
-      <div class="stat-num" id="s-read">-</div>
-      <div class="stat-lbl">Shlokas Read</div>
-    </div>
-    <div class="stat-tile">
-      <div class="stat-num" id="s-fav">-</div>
-      <div class="stat-lbl">Favourites</div>
-    </div>
-    <div class="stat-tile">
-      <div class="stat-num" id="s-streak">-</div>
-      <div class="stat-lbl">Day Streak</div>
-    </div>
-    <div class="stat-tile">
-      <div class="stat-num" id="s-ch">-</div>
-      <div class="stat-lbl">Chapters</div>
-    </div>
-    <div class="stat-tile">
-      <div class="stat-num" id="s-days">-</div>
-      <div class="stat-lbl">Days Joined</div>
-    </div>
-    <div class="stat-tile">
-      <div class="stat-num" id="s-moods">-</div>
-      <div class="stat-lbl">Moods Logged</div>
-    </div>
+  <div class="stats-row">
+    <div class="stat-tile"><div class="stat-num" id="s-read">-</div><div class="stat-lbl">पढ़े</div></div>
+    <div class="stat-tile"><div class="stat-num" id="s-fav">-</div><div class="stat-lbl">पसंद</div></div>
+    <div class="stat-tile"><div class="stat-num" id="s-streak">-</div><div class="stat-lbl">लगातार</div></div>
+    <div class="stat-tile"><div class="stat-num" id="s-ch">-</div><div class="stat-lbl">अध्याय</div></div>
+    <div class="stat-tile"><div class="stat-num" id="s-days">-</div><div class="stat-lbl">दिन</div></div>
+    <div class="stat-tile"><div class="stat-num" id="s-moods">-</div><div class="stat-lbl">मूड</div></div>
   </div>
 
-  <!-- MAIN GRID -->
+  <!-- PROFILE GRID -->
   <div class="profile-grid">
-
-    <!-- LEFT COL -->
-    <div style="display:flex;flex-direction:column;gap:20px;">
-
-      <!-- Personal Info -->
+    
+    <!-- LEFT COLUMN -->
+    <div style="display:flex; flex-direction:column; gap:20px;">
+      
+      <!-- Personal Info Card -->
       <div class="section-card">
         <div class="card-head">
-          <div class="card-head-title">Personal Info</div>
-          <div class="card-head-action" onclick="saveProfile()">Save ✓</div>
+          <span class="card-head-title">व्यक्तिगत जानकारी</span>
+          <span class="card-head-action" onclick="saveProfile()">सहेजें</span>
         </div>
         <div class="card-body">
           <div class="info-list">
             <div class="info-row">
-              <div class="info-label">Full Name</div>
-              <input class="info-value editable" id="f-name" value="" onchange="syncName()">
+              <span class="info-label">नाम</span>
+              <input class="info-value editable" id="f-name">
             </div>
             <div class="info-row">
-              <div class="info-label">Age</div>
-              <input class="info-value editable" id="f-age" type="number" value="" style="width:60px" min="5" max="120">
+              <span class="info-label">आयु</span>
+              <input class="info-value editable" id="f-age" type="number" min="5" max="120">
             </div>
             <div class="info-row">
-              <div class="info-label">Email</div>
-              <input class="info-value editable" id="f-email" type="email" value="" onchange="syncEmail()">
+              <span class="info-label">ईमेल</span>
+              <input class="info-value editable" id="f-email" type="email">
             </div>
             <div class="info-row">
-              <div class="info-label">Phone</div>
-              <input class="info-value editable" id="f-phone" type="tel" value="">
+              <span class="info-label">फ़ोन</span>
+              <input class="info-value editable" id="f-phone" type="tel">
             </div>
             <div class="info-row">
-              <div class="info-label">City</div>
-              <input class="info-value editable" id="f-city" value="">
+              <span class="info-label">शहर</span>
+              <input class="info-value editable" id="f-city">
             </div>
             <div class="info-row">
-              <div class="info-label">Member Since</div>
-              <div class="info-value" id="f-since">Loading...</div>
+              <span class="info-label">सदस्य</span>
+              <span class="info-value" id="f-since">-</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Change Password -->
+      <!-- Change Password Card -->
       <div class="section-card">
         <div class="card-head">
-          <div class="card-head-title">Change Password</div>
-          <div class="card-head-action" onclick="changePassword()">Update</div>
+          <span class="card-head-title">पासवर्ड बदलें</span>
+          <span class="card-head-action" onclick="changePassword()">अपडेट</span>
         </div>
         <div class="card-body">
           <div class="info-list">
             <div class="info-row">
-              <div class="info-label">Current Password</div>
-              <input class="info-value editable" id="currentPass" type="password" placeholder="••••••••">
+              <span class="info-label">पुराना</span>
+              <input class="info-value editable" id="currentPass" type="password" placeholder="••••••">
             </div>
             <div class="info-row">
-              <div class="info-label">New Password</div>
-              <input class="info-value editable" id="newPass" type="password" placeholder="Min 6 chars">
+              <span class="info-label">नया</span>
+              <input class="info-value editable" id="newPass" type="password" placeholder="कम से कम 6 अक्षर">
             </div>
             <div class="info-row">
-              <div class="info-label">Confirm Password</div>
-              <input class="info-value editable" id="confirmPass" type="password" placeholder="Repeat new password">
+              <span class="info-label">पुष्टि</span>
+              <input class="info-value editable" id="confirmPass" type="password" placeholder="दोबारा लिखें">
             </div>
           </div>
-          <p class="password-hint" style="font-size:11px; color:var(--muted); margin-top:10px;">Password must be at least 6 characters with letters and numbers</p>
+          <p class="password-hint">न्यूनतम 6 अक्षर, अक्षर और अंक दोनों जरूरी</p>
         </div>
       </div>
 
-      <!-- Settings -->
+      <!-- Settings Card -->
       <div class="section-card">
         <div class="card-head">
-          <div class="card-head-title">Preferences</div>
+          <span class="card-head-title">सेटिंग्स</span>
         </div>
         <div class="card-body">
           <div class="toggle-row">
             <div class="toggle-info">
-              <div class="t-title">Daily Reminder</div>
-              <div class="t-sub">Get a morning shlok notification</div>
+              <div class="t-title">दैनिक रिमाइंडर</div>
+              <div class="t-sub">सुबह श्लोक नोटिफिकेशन</div>
             </div>
-            <div class="toggle" id="tog1" onclick="toggleSetting('dailyReminder', this)"></div>
+            <div class="toggle" id="tog1"></div>
           </div>
           <div class="toggle-row">
             <div class="toggle-info">
-              <div class="t-title">Hindi Language</div>
-              <div class="t-sub">Show Hindi translation first</div>
+              <div class="t-title">हिंदी पहले</div>
+              <div class="t-sub">हिंदी अनुवाद पहले दिखाएं</div>
             </div>
-            <div class="toggle" id="tog2" onclick="toggleSetting('hindiFirst', this)"></div>
+            <div class="toggle" id="tog2"></div>
           </div>
           <div class="toggle-row">
             <div class="toggle-info">
-              <div class="t-title">Auto-next Shlok</div>
-              <div class="t-sub">Move to next after 2 minutes</div>
+              <div class="t-title">ऑटो अगला</div>
+              <div class="t-sub">अगला श्लोक अपने आप लोड हो</div>
             </div>
-            <div class="toggle" id="tog3" onclick="toggleSetting('autoNext', this)"></div>
+            <div class="toggle" id="tog3"></div>
           </div>
           <div class="toggle-row">
             <div class="toggle-info">
-              <div class="t-title">Sound Effects</div>
-              <div class="t-sub">Subtle chime when new shlok loads</div>
+              <div class="t-title">ध्वनि प्रभाव</div>
+              <div class="t-sub">नए श्लोक पर आवाज</div>
             </div>
-            <div class="toggle" id="tog4" onclick="toggleSetting('soundEffects', this)"></div>
+            <div class="toggle" id="tog4"></div>
           </div>
         </div>
         <div class="danger-zone">
-          <button class="btn-danger" onclick="showLogoutConfirm()">Sign Out</button>
-          <button class="btn-danger" style="margin-top:10px; border-color:#c45c6a; color:#c45c6a;" onclick="showDeleteAccountConfirm()">Delete Account</button>
+          <button class="btn-danger" onclick="showLogoutConfirm()">लॉगआउट</button>
+          <button class="btn-danger" style="margin-top:10px;" onclick="showDeleteAccountConfirm()">खाता हटाएं</button>
         </div>
       </div>
-
     </div>
 
-    <!-- RIGHT COL -->
-    <div style="display:flex;flex-direction:column;gap:20px;">
-
-      <!-- Journey Progress -->
+    <!-- RIGHT COLUMN -->
+    <div style="display:flex; flex-direction:column; gap:20px;">
+      
+      <!-- Journey Progress Card -->
       <div class="section-card">
         <div class="card-head">
-          <div class="card-head-title">Your Journey</div>
-          <div class="card-head-action">700 total shlokas</div>
+          <span class="card-head-title">आपकी यात्रा</span>
+          <span class="card-head-action">700 कुल</span>
         </div>
         <div class="card-body">
           <div class="big-ring-wrap">
@@ -675,222 +1402,158 @@ nav {
                 <circle class="big-ring-track" cx="100" cy="100" r="88"/>
                 <circle class="big-ring-fill" id="bigRingFill" cx="100" cy="100" r="88"/>
               </svg>
-              <div class="big-ring-center" style="position:absolute">
+              <div class="big-ring-center">
                 <div class="big-num" id="bigNum">-</div>
-                <div class="big-sub">read</div>
+                <div class="big-sub">पढ़े</div>
               </div>
             </div>
-            <p class="big-ring-desc">You have read <strong id="bigNumText">-</strong> out of <strong>700</strong> shlokas<br><span style="font-size:11px;color:var(--muted)">Keep going — every verse brings clarity</span></p>
+            <p class="big-ring-desc">आपने <strong id="bigNumText">-</strong> श्लोक पढ़ लिए हैं (कुल 700 में से)</p>
           </div>
-
           <div class="divider-row">
             <div class="div-line"></div>
-            <div class="div-text">Chapters Explored</div>
+            <div class="div-text">अध्याय देखे गए</div>
             <div class="div-line"></div>
           </div>
-
-          <div class="chapter-grid" id="chGrid">
-            <!-- filled by JS -->
-          </div>
+          <div class="chapter-grid" id="chGrid"></div>
         </div>
       </div>
 
-      <!-- Achievements -->
+      <!-- Achievements Card -->
       <div class="section-card">
         <div class="card-head">
-          <div class="card-head-title">Achievements</div>
-          <div class="card-head-action" id="achievCount">- / 8 unlocked</div>
+          <span class="card-head-title">उपलब्धियाँ</span>
+          <span class="card-head-action" id="achievCount">-</span>
         </div>
         <div class="card-body">
-          <div class="achiev-grid" id="achievGrid">
-            <!-- filled by JS -->
-          </div>
+          <div class="achiev-grid" id="achievGrid"></div>
         </div>
       </div>
 
-      <!-- Streak Calendar -->
+      <!-- Streak Calendar Card -->
       <div class="section-card">
         <div class="card-head">
-          <div class="card-head-title">This Month — Reading Streak</div>
-          <div class="card-head-action" id="streakCountDisplay">🔥 - days</div>
+          <span class="card-head-title">लगातार पढ़ाई</span>
+          <span class="card-head-action" id="streakCountDisplay">🔥 -</span>
         </div>
         <div class="card-body">
           <div class="streak-row" id="streakCal"></div>
           <div class="streak-legend">
-            <div class="leg-item"><div class="leg-dot" style="background:rgba(212,168,67,0.15);border:1px solid rgba(212,168,67,0.3)"></div>Read</div>
-            <div class="leg-item"><div class="leg-dot" style="background:rgba(212,168,67,0.03);border:1px solid rgba(212,168,67,0.06)"></div>Missed</div>
-            <div class="leg-item"><div class="leg-dot" style="border:1px solid var(--gold)"></div>Today</div>
+            <div class="leg-item"><div class="leg-dot" style="background:rgba(212,168,67,0.15)"></div>पढ़ा</div>
+            <div class="leg-item"><div class="leg-dot" style="background:rgba(212,168,67,0.03)"></div>नहीं पढ़ा</div>
+            <div class="leg-item"><div class="leg-dot" style="border:1px solid var(--gold)"></div>आज</div>
           </div>
         </div>
       </div>
 
-      <!-- Mood History -->
+      <!-- Mood History Card -->
       <div class="section-card">
         <div class="card-head">
-          <div class="card-head-title">Mood Journal</div>
-          <div class="card-head-action" id="moodCount">- entries</div>
+          <span class="card-head-title">मूड जर्नल</span>
+          <span class="card-head-action" id="moodCount">-</span>
         </div>
         <div class="card-body">
-          <div class="mood-timeline" id="moodTimeline">
-            <!-- filled by JS -->
-          </div>
+          <div class="mood-timeline" id="moodTimeline"></div>
         </div>
       </div>
-
     </div>
   </div>
 </div>
 
 <script>
 // ============================================
-//   GITA WISDOM - PROFILE PAGE (COMPLETE)
+//   PROFILE PAGE - OPTIMIZED & CLEAN
 // ============================================
 
-// ===== API CONFIG =====
 const API_BASE_URL = 'https://gita-wisdom-backend.onrender.com/api';
+let userData = null, userStats = null;
 
-// ===== CURSOR =====
-const cursor = document.getElementById('cursor');
-const ring = document.getElementById('cursorRing');
-let mx = 0, my = 0, rx = 0, ry = 0;
+// ===== CURSOR (Desktop only) =====
+if (window.innerWidth > 768) {
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
 
-document.addEventListener('mousemove', e => {
-  mx = e.clientX;
-  my = e.clientY;
-  cursor.style.left = mx + 'px';
-  cursor.style.top = my + 'px';
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; if (cursor) cursor.style.cssText = `left:${mx}px; top:${my}px;`; });
+
+  function animateRing() {
+    if (ring) { rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12; ring.style.cssText = `left:${rx}px; top:${ry}px;`; }
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('button, .toggle, .achiev-card, .ch-tile, .stat-tile, .mood-entry, .btn-danger, .back-btn').forEach(el => {
+    el.addEventListener('mouseenter', () => { if (cursor && ring) { cursor.style.width = '16px'; cursor.style.height = '16px'; ring.style.width = '44px'; ring.style.height = '44px'; } });
+    el.addEventListener('mouseleave', () => { if (cursor && ring) { cursor.style.width = '10px'; cursor.style.height = '10px'; ring.style.width = '30px'; ring.style.height = '30px'; } });
+  });
+}
+
+// ===== RIPPLE (Desktop only) =====
+document.addEventListener('click', (e) => {
+  if (window.innerWidth <= 768) return;
+  const r = document.createElement('div'); r.className = 'ripple';
+  const s = 60; r.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - s/2}px;top:${e.clientY - s/2}px;`;
+  document.body.appendChild(r); setTimeout(() => r.remove(), 800);
 });
 
-(function a() {
-  rx += (mx - rx) * .12;
-  ry += (my - ry) * .12;
-  ring.style.left = rx + 'px';
-  ring.style.top = ry + 'px';
-  requestAnimationFrame(a);
+// ===== PARTICLES (Optimized) =====
+(function initParticles() {
+  const canvas = document.getElementById('particles');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w, h; const count = window.innerWidth < 768 ? 20 : 35;
+  
+  const resize = () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; };
+  resize(); window.addEventListener('resize', resize);
+
+  const pts = Array.from({ length: count }, () => ({
+    x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2 + 0.5,
+    vx: (Math.random() - 0.5) * 0.15, vy: -Math.random() * 0.2 - 0.02,
+    a: Math.random() * 0.25 + 0.05, c: Math.random() > 0.5 ? '#d4a843' : '#c45c6a'
+  }));
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    pts.forEach(p => {
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.c; ctx.globalAlpha = p.a; ctx.fill();
+      p.x += p.vx; p.y += p.vy;
+      if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+      if (p.x < -10) p.x = w + 10;
+      if (p.x > w + 10) p.x = -10;
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
 })();
-
-document.querySelectorAll('button,.toggle,.achiev-card,.ch-tile,.stat-tile,.history-item,.action-btn').forEach(el => {
-  el.addEventListener('mouseenter', () => {
-    cursor.style.width = '16px';
-    cursor.style.height = '16px';
-    ring.style.width = '44px';
-    ring.style.height = '44px';
-  });
-  el.addEventListener('mouseleave', () => {
-    cursor.style.width = '10px';
-    cursor.style.height = '10px';
-    ring.style.width = '30px';
-    ring.style.height = '30px';
-  });
-});
-
-// ===== RIPPLE =====
-document.addEventListener('click', e => {
-  const r = document.createElement('div');
-  r.className = 'ripple';
-  const s = 70;
-  r.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - s/2}px;top:${e.clientY - s/2}px`;
-  document.body.appendChild(r);
-  setTimeout(() => r.remove(), 800);
-});
-
-// ===== PARTICLES =====
-const canvas = document.getElementById('particles');
-const ctx = canvas.getContext('2d');
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-
-window.addEventListener('resize', () => {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-});
-
-const pts = Array.from({ length: 40 }, () => ({
-  x: Math.random() * window.innerWidth,
-  y: Math.random() * window.innerHeight,
-  r: Math.random() * .9 + .2,
-  vx: (Math.random() - .5) * .2,
-  vy: -Math.random() * .28 - .04,
-  a: Math.random() * .25 + .05,
-  c: Math.random() > .5 ? '#d4a843' : '#c45c6a'
-}));
-
-(function dp() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  pts.forEach(p => {
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fillStyle = p.c;
-    ctx.globalAlpha = p.a;
-    ctx.fill();
-    p.x += p.vx;
-    p.y += p.vy;
-    if (p.y < -5) {
-      p.y = canvas.height + 5;
-      p.x = Math.random() * canvas.width;
-    }
-    if (p.x < -5) p.x = canvas.width + 5;
-    if (p.x > canvas.width + 5) p.x = -5;
-  });
-  ctx.globalAlpha = 1;
-  requestAnimationFrame(dp);
-})();
-
-// ===== STATE =====
-let userData = null;
-let userStats = null;
 
 // ===== AUTH CHECK =====
 (async function checkAuth() {
   try {
-    const response = await fetch(`${API_BASE_URL}/auth/me`, {
-      credentials: 'include'
-    });
-
-    if (!response.ok) {
-      window.location.href = 'login.html';
-      return;
-    }
-
-    const data = await response.json();
-
+    const res = await fetch(`${API_BASE_URL}/auth/me`, { credentials: 'include' });
+    if (!res.ok) { window.location.href = 'login.html'; return; }
+    const data = await res.json();
     if (data.success) {
       userData = data.user;
-      await loadUserStats();
-      populateUserData();
+      await loadStats();
+      populateData();
       init();
-    } else {
-      window.location.href = 'login.html';
-    }
-  } catch (error) {
-    console.error('Auth check failed:', error);
-    window.location.href = 'login.html';
-  }
+    } else window.location.href = 'login.html';
+  } catch { window.location.href = 'login.html'; }
 })();
 
-// ===== LOAD USER STATS =====
-async function loadUserStats() {
+// ===== LOAD STATS =====
+async function loadStats() {
   try {
-    const response = await fetch(`${API_BASE_URL}/user/stats`, {
-      credentials: 'include'
-    });
-
-    const data = await response.json();
-
-    if (data.success) {
-      userStats = data.stats;
-    }
-  } catch (error) {
-    console.error('Failed to load stats:', error);
-  }
+    const res = await fetch(`${API_BASE_URL}/user/stats`, { credentials: 'include' });
+    const data = await res.json();
+    if (data.success) userStats = data.stats;
+  } catch { console.log('Stats error'); }
 }
 
-// ===== POPULATE USER DATA =====
-function populateUserData() {
+// ===== POPULATE DATA =====
+function populateData() {
   if (!userData) return;
-
-  // Basic info
-  document.getElementById('heroName').textContent = userData.name || 'Seeker';
+  document.getElementById('heroName').textContent = userData.name || 'साधक';
   document.getElementById('heroEmail').textContent = userData.email || '';
   document.getElementById('f-name').value = userData.name || '';
   document.getElementById('f-age').value = userData.age || '';
@@ -898,396 +1561,234 @@ function populateUserData() {
   document.getElementById('f-phone').value = userData.phone || '';
   document.getElementById('f-city').value = userData.city || '';
   
-  // Member since
   if (userData.createdAt) {
-    const date = new Date(userData.createdAt);
-    document.getElementById('f-since').textContent = date.toLocaleDateString('en-US', { 
-      month: 'short', 
-      year: 'numeric' 
-    });
+    const d = new Date(userData.createdAt);
+    document.getElementById('f-since').textContent = d.toLocaleDateString('hi-IN', { month:'short', year:'numeric' });
   }
 
-  // Avatar
   if (userData.avatar) {
     document.getElementById('avatarDisplay').innerHTML = `<img src="${userData.avatar}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`;
-  } else {
-    document.getElementById('avatarDisplay').textContent = userData.name?.charAt(0) || '🧘';
   }
 
-  // Preferences
   if (userData.preferences) {
-    document.getElementById('tog1').classList.toggle('on', userData.preferences.dailyReminder);
-    document.getElementById('tog2').classList.toggle('on', userData.preferences.hindiFirst);
-    document.getElementById('tog3').classList.toggle('on', userData.preferences.autoNext);
-    document.getElementById('tog4').classList.toggle('on', userData.preferences.soundEffects);
+    document.getElementById('tog1')?.classList.toggle('on', userData.preferences.dailyReminder);
+    document.getElementById('tog2')?.classList.toggle('on', userData.preferences.hindiFirst);
+    document.getElementById('tog3')?.classList.toggle('on', userData.preferences.autoNext);
+    document.getElementById('tog4')?.classList.toggle('on', userData.preferences.soundEffects);
   }
 }
 
 // ===== POPULATE STATS =====
 function populateStats() {
   if (!userStats) return;
-
   document.getElementById('s-read').textContent = userStats.totalRead || 0;
   document.getElementById('s-fav').textContent = userStats.totalFavorites || 0;
   document.getElementById('s-streak').textContent = userStats.currentStreak || 0;
   document.getElementById('s-ch').textContent = userStats.chaptersExplored || 0;
   document.getElementById('s-days').textContent = userStats.daysJoined || 1;
   document.getElementById('s-moods').textContent = userStats.totalMoods || 0;
-  
   document.getElementById('bigNum').textContent = userStats.totalRead || 0;
   document.getElementById('bigNumText').textContent = userStats.totalRead || 0;
-  
-  document.getElementById('streakCountDisplay').textContent = `🔥 ${userStats.currentStreak || 0} days`;
-  document.getElementById('moodCount').textContent = `${userStats.totalMoods || 0} entries`;
+  document.getElementById('streakCountDisplay').textContent = `🔥 ${userStats.currentStreak || 0} दिन`;
+  document.getElementById('moodCount').textContent = `${userStats.totalMoods || 0} प्रविष्टियाँ`;
 
-  // Update ring
   animateRing();
-
-  // Render chapters
   renderChapters(userStats.chaptersExplored || []);
-
-  // Render achievements
   renderAchievements(userStats);
-
-  // Render streak calendar
   renderStreak(userStats.readDates || []);
-
-  // Render moods
   renderMoods(userStats.recentMoods || []);
 }
 
 // ===== RENDER CHAPTERS =====
-function renderChapters(exploredChapters) {
-  const chapters = [
-    { num: 1, name: 'Vishada Yoga' },
-    { num: 2, name: 'Sankhya Yoga' },
-    { num: 3, name: 'Karma Yoga' },
-    { num: 4, name: 'Jnana Yoga' },
-    { num: 5, name: 'Sanyasa Yoga' },
-    { num: 6, name: 'Dhyana Yoga' },
-    { num: 7, name: 'Vijnana Yoga' },
-    { num: 8, name: 'Akshara Yoga' },
-    { num: 9, name: 'Raj Vidya Yoga' },
-    { num: 10, name: 'Vibhuti Yoga' },
-    { num: 11, name: 'Vishwaroop Yoga' },
-    { num: 12, name: 'Bhakti Yoga' },
-    { num: 13, name: 'Kshetra Yoga' },
-    { num: 14, name: 'Gunatraya Yoga' },
-    { num: 15, name: 'Purushottam Yoga' },
-    { num: 16, name: 'Daivasura Yoga' },
-    { num: 17, name: 'Shraddha Yoga' },
-    { num: 18, name: 'Moksha Yoga' },
-  ];
-
-  document.getElementById('chGrid').innerHTML = chapters.map(c => {
-    const active = exploredChapters.includes(c.num);
-    return `<div class="ch-tile${active ? ' active' : ''}" title="${c.name}">
-      <div class="ch-num">${c.num}</div>
-      <div class="ch-name">${c.name.split(' ')[0]}</div>
-    </div>`;
+function renderChapters(exp) {
+  const ch = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18];
+  const names = ['विशाद','सांख्य','कर्म','ज्ञान','संन्यास','ध्यान','विज्ञान','अक्षर','राज','विभूति','विश्वरूप','भक्ति','क्षेत्र','गुण','पुरुष','दैव','श्रद्धा','मोक्ष'];
+  const grid = document.getElementById('chGrid');
+  if (!grid) return;
+  grid.innerHTML = ch.map((num, i) => {
+    const active = exp.includes(num);
+    return `<div class="ch-tile${active ? ' active' : ''}"><div class="ch-num">${num}</div><div class="ch-name">${names[i]}</div></div>`;
   }).join('');
 }
 
 // ===== RENDER ACHIEVEMENTS =====
-function renderAchievements(stats) {
-  const achievements = [
-    { icon: '🌱', name: 'First Step', desc: 'Read your first shlok', condition: stats.totalRead >= 1 },
-    { icon: '🔥', name: 'Week Warrior', desc: '7-day reading streak', condition: stats.longestStreak >= 7 },
-    { icon: '📖', name: '10 Shlokas', desc: 'Read 10 shlokas total', condition: stats.totalRead >= 10 },
-    { icon: '🧘', name: 'Chapter Done', desc: 'Complete a full chapter', condition: stats.chaptersExplored >= 1 },
-    { icon: '💎', name: '50 Shlokas', desc: 'Read 50 shlokas', condition: stats.totalRead >= 50 },
-    { icon: '🏆', name: 'Month Streak', desc: '30 consecutive days', condition: stats.longestStreak >= 30 },
-    { icon: '🌸', name: 'Mood Master', desc: 'Log mood for 7 days', condition: stats.totalMoods >= 7 },
-    { icon: '🕉', name: 'Gita Scholar', desc: 'Read all 700 shlokas', condition: stats.totalRead >= 700 },
+function renderAchievements(s) {
+  const a = [
+    { icon:'🌱', name:'पहला कदम', desc:'पहला श्लोक', cond: s.totalRead >= 1 },
+    { icon:'🔥', name:'सप्ताह योद्धा', desc:'7 दिन लगातार', cond: s.longestStreak >= 7 },
+    { icon:'📖', name:'10 श्लोक', desc:'10 श्लोक पढ़े', cond: s.totalRead >= 10 },
+    { icon:'🧘', name:'अध्याय पूरा', desc:'एक अध्याय', cond: s.chaptersExplored >= 1 },
+    { icon:'💎', name:'50 श्लोक', desc:'50 श्लोक पढ़े', cond: s.totalRead >= 50 },
+    { icon:'🏆', name:'माह योद्धा', desc:'30 दिन लगातार', cond: s.longestStreak >= 30 },
+    { icon:'🌸', name:'मूड मास्टर', desc:'7 मूड लॉग', cond: s.totalMoods >= 7 },
+    { icon:'🕉', name:'गीता ज्ञानी', desc:'सभी 700', cond: s.totalRead >= 700 },
   ];
-
-  const unlocked = achievements.filter(a => a.condition).length;
-  document.getElementById('achievCount').textContent = unlocked + ' / ' + achievements.length + ' unlocked';
-
-  document.getElementById('achievGrid').innerHTML = achievements.map(a =>
-    `<div class="achiev-card${a.condition ? '' : ' locked'}" title="${a.condition ? 'Unlocked! ✓' : 'Keep reading to unlock'}">
-      <div class="achiev-icon">${a.icon}</div>
-      <div class="achiev-name">${a.name}</div>
-      <div class="achiev-desc">${a.desc}</div>
-    </div>`
+  const u = a.filter(x => x.cond).length;
+  document.getElementById('achievCount').textContent = `${u}/8 अनलॉक`;
+  document.getElementById('achievGrid').innerHTML = a.map(x => 
+    `<div class="achiev-card${x.cond ? '' : ' locked'}"><div class="achiev-icon">${x.icon}</div><div class="achiev-name">${x.name}</div><div class="achiev-desc">${x.desc}</div></div>`
   ).join('');
 }
 
-// ===== RENDER STREAK CALENDAR =====
-function renderStreak(readDates) {
-  const today = new Date();
-  const year = today.getFullYear();
-  const month = today.getMonth();
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-  
+// ===== RENDER STREAK =====
+function renderStreak(dates) {
+  const t = new Date(), y = t.getFullYear(), m = t.getMonth();
+  const dim = new Date(y, m + 1, 0).getDate();
   let html = '';
-  for (let d = 1; d <= daysInMonth; d++) {
-    const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-    const isRead = readDates.includes(dateStr);
-    const isToday = d === today.getDate();
-    
-    html += `<div class="streak-day${isRead ? ' read' : ''}${isToday ? ' today' : ''}">${d}</div>`;
+  for (let d = 1; d <= dim; d++) {
+    const ds = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const r = dates.includes(ds), isToday = d === t.getDate();
+    html += `<div class="streak-day${r ? ' read' : ''}${isToday ? ' today' : ''}">${d}</div>`;
   }
-  
   document.getElementById('streakCal').innerHTML = html;
 }
 
 // ===== RENDER MOODS =====
 function renderMoods(moods) {
-  if (!moods || moods.length === 0) {
-    document.getElementById('moodTimeline').innerHTML = '<p style="color:var(--muted); text-align:center; padding:20px;">No moods logged yet</p>';
+  const el = document.getElementById('moodTimeline');
+  if (!el) return;
+  if (!moods?.length) {
+    el.innerHTML = '<p style="color:var(--muted); text-align:center; padding:10px;">कोई मूड नहीं</p>';
     return;
   }
-
-  document.getElementById('moodTimeline').innerHTML = moods.map(m => {
-    const date = new Date(m.loggedAt).toLocaleDateString('en-US', { 
-      month: 'short', 
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
-    });
-    
-    return `<div class="mood-entry">
-      <div class="mood-emoji">${m.mood.split(' ')[0]}</div>
-      <div class="mood-info">
-        <div class="mood-name">${m.mood}</div>
-        <div class="mood-date">${date}</div>
-      </div>
-      <div class="mood-shlok">${m.shlokRef || '—'}</div>
-    </div>`;
+  el.innerHTML = moods.slice(0,5).map(m => {
+    const d = new Date(m.loggedAt).toLocaleDateString('hi-IN', { month:'short', day:'numeric' });
+    return `<div class="mood-entry"><div class="mood-emoji">${m.mood?.split(' ')[0] || '😐'}</div><div class="mood-info"><div class="mood-name">${m.mood || ''}</div><div class="mood-date">${d}</div></div><div class="mood-shlok">${m.shlokRef || ''}</div></div>`;
   }).join('');
 }
 
 // ===== ANIMATE RING =====
 function animateRing() {
-  const readCount = userStats?.totalRead || 0;
-  const pct = readCount / 700;
-  const circumference = 628;
-  const offset = circumference - (pct * circumference);
-  setTimeout(() => {
-    document.getElementById('bigRingFill').style.strokeDashoffset = offset;
-  }, 300);
+  const read = userStats?.totalRead || 0;
+  const off = 628 - (read / 700) * 628;
+  setTimeout(() => { const r = document.getElementById('bigRingFill'); if (r) r.style.strokeDashoffset = off; }, 300);
 }
 
 // ===== INIT =====
-function init() {
-  populateStats();
-}
+function init() { populateStats(); }
 
 // ===== SYNC FUNCTIONS =====
-function syncName() {
-  document.getElementById('heroName').textContent = document.getElementById('f-name').value;
-}
-
-function syncEmail() {
-  document.getElementById('heroEmail').textContent = document.getElementById('f-email').value;
-}
+function syncName() { document.getElementById('heroName').textContent = document.getElementById('f-name').value; }
+function syncEmail() { document.getElementById('heroEmail').textContent = document.getElementById('f-email').value; }
 
 // ===== SAVE PROFILE =====
 async function saveProfile() {
-  const updateData = {
+  const data = {
     name: document.getElementById('f-name').value,
     age: document.getElementById('f-age').value ? parseInt(document.getElementById('f-age').value) : undefined,
     phone: document.getElementById('f-phone').value || undefined,
     city: document.getElementById('f-city').value || undefined,
     preferences: {
-      dailyReminder: document.getElementById('tog1').classList.contains('on'),
-      hindiFirst: document.getElementById('tog2').classList.contains('on'),
-      autoNext: document.getElementById('tog3').classList.contains('on'),
-      soundEffects: document.getElementById('tog4').classList.contains('on')
+      dailyReminder: document.getElementById('tog1')?.classList.contains('on') || false,
+      hindiFirst: document.getElementById('tog2')?.classList.contains('on') || false,
+      autoNext: document.getElementById('tog3')?.classList.contains('on') || false,
+      soundEffects: document.getElementById('tog4')?.classList.contains('on') || false
     }
   };
-
   try {
-    const response = await fetch(`${API_BASE_URL}/user/profile`, {
-      method: 'PUT',
-      credentials: 'include',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(updateData)
+    const res = await fetch(`${API_BASE_URL}/user/profile`, {
+      method: 'PUT', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
     });
-
-    const data = await response.json();
-
-    if (data.success) {
-      userData = data.user;
-      showToast('✅ Profile saved successfully!');
-    } else {
-      showToast('❌ ' + data.message);
-    }
-  } catch (error) {
-    console.error('Save profile error:', error);
-    showToast('❌ Failed to save profile');
-  }
+    const d = await res.json();
+    showToast(d.success ? '✅ प्रोफ़ाइल सहेजी!' : '❌ ' + d.message);
+  } catch { showToast('❌ असफल'); }
 }
 
 // ===== CHANGE PASSWORD =====
 async function changePassword() {
-  const currentPass = document.getElementById('currentPass').value;
-  const newPass = document.getElementById('newPass').value;
-  const confirmPass = document.getElementById('confirmPass').value;
-
-  if (!currentPass || !newPass || !confirmPass) {
-    showToast('❌ Please fill all password fields');
-    return;
-  }
-
-  if (newPass !== confirmPass) {
-    showToast('❌ New passwords do not match');
-    return;
-  }
-
-  if (newPass.length < 6) {
-    showToast('❌ Password must be at least 6 characters');
-    return;
-  }
-
+  const c = document.getElementById('currentPass').value;
+  const n = document.getElementById('newPass').value;
+  const cf = document.getElementById('confirmPass').value;
+  if (!c || !n || !cf) return showToast('❌ सभी फ़ील्ड भरें');
+  if (n !== cf) return showToast('❌ पासवर्ड मेल नहीं खाते');
+  if (n.length < 6) return showToast('❌ कम से कम 6 अक्षर');
   try {
-    const response = await fetch(`${API_BASE_URL}/user/change-password`, {
-      method: 'PUT',
-      credentials: 'include',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        currentPassword: currentPass,
-        newPassword: newPass
-      })
+    const res = await fetch(`${API_BASE_URL}/user/change-password`, {
+      method: 'PUT', credentials: 'include', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ currentPassword: c, newPassword: n })
     });
-
-    const data = await response.json();
-
-    if (data.success) {
-      showToast('✅ Password changed successfully!');
+    const d = await res.json();
+    if (d.success) {
+      showToast('✅ पासवर्ड बदला');
       document.getElementById('currentPass').value = '';
       document.getElementById('newPass').value = '';
       document.getElementById('confirmPass').value = '';
-    } else {
-      showToast('❌ ' + data.message);
-    }
-  } catch (error) {
-    console.error('Change password error:', error);
-    showToast('❌ Failed to change password');
-  }
+    } else showToast('❌ ' + d.message);
+  } catch { showToast('❌ असफल'); }
 }
 
 // ===== TOGGLE SETTING =====
-async function toggleSetting(setting, el) {
+function toggleSetting(setting, el) {
   el.classList.toggle('on');
-  showToast('⚙️ Setting updated (auto-save)');
-  
-  // Auto-save after toggle
+  showToast('⚙️ सेटिंग अपडेट हुई');
   setTimeout(() => saveProfile(), 500);
 }
 
 // ===== TOAST =====
 function showToast(msg) {
-  document.getElementById('toastMsg').textContent = msg;
-  const t = document.getElementById('toast');
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2500);
+  const t = document.getElementById('toast'), s = document.getElementById('toastMsg');
+  if (s) s.textContent = msg.replace(/[✅❌⚙️]/g, '').trim();
+  if (t) { t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2500); }
 }
 
-// ===== MODAL FUNCTIONS =====
-function showModal(title, message, onConfirm) {
+// ===== MODAL =====
+function showModal(title, msg, onConfirm) {
   document.getElementById('modalTitle').textContent = title;
-  document.getElementById('modalMessage').textContent = message;
+  document.getElementById('modalMessage').textContent = msg;
   document.getElementById('modalConfirmBtn').onclick = onConfirm;
   document.getElementById('confirmModal').classList.add('show');
 }
+function hideModal() { document.getElementById('confirmModal').classList.remove('show'); }
 
-function hideModal() {
-  document.getElementById('confirmModal').classList.remove('show');
-}
-
-// ===== LOGOUT CONFIRM =====
-function showLogoutConfirm() {
-  showModal('Sign Out', 'Are you sure you want to sign out?', logout);
-}
-
+// ===== LOGOUT =====
+function showLogoutConfirm() { showModal('लॉगआउट', 'पक्का?', logout); }
 async function logout() {
   hideModal();
   try {
-    await fetch(`${API_BASE_URL}/auth/logout`, {
-      method: 'POST',
-      credentials: 'include'
-    });
-    localStorage.clear();
-    window.location.href = 'login.html';
-  } catch (error) {
-    console.error('Logout error:', error);
-    window.location.href = 'login.html';
-  }
+    await fetch(`${API_BASE_URL}/auth/logout`, { method: 'POST', credentials: 'include' });
+    localStorage.clear(); window.location.href = 'login.html';
+  } catch { window.location.href = 'login.html'; }
 }
 
 // ===== DELETE ACCOUNT =====
-function showDeleteAccountConfirm() {
-  showModal('Delete Account Permanently', 
-    'This will delete ALL your data (progress, favorites, history). This action CANNOT be undone.', 
-    deleteAccount);
-}
-
+function showDeleteAccountConfirm() { showModal('खाता हटाएं', 'यह वापस नहीं होगा!', deleteAccount); }
 async function deleteAccount() {
   hideModal();
   try {
-    const response = await fetch(`${API_BASE_URL}/user/account`, {
-      method: 'DELETE',
-      credentials: 'include'
-    });
-
-    const data = await response.json();
-
-    if (data.success) {
-      showToast('🙏 Account deleted. Sad to see you go...');
-      setTimeout(() => {
-        window.location.href = 'login.html';
-      }, 2000);
-    } else {
-      showToast('❌ ' + data.message);
-    }
-  } catch (error) {
-    console.error('Delete account error:', error);
-    showToast('❌ Failed to delete account');
-  }
+    const res = await fetch(`${API_BASE_URL}/user/account`, { method: 'DELETE', credentials: 'include' });
+    const d = await res.json();
+    if (d.success) { showToast('🙏 खाता हटा'); setTimeout(() => window.location.href = 'login.html', 2000); }
+    else showToast('❌ ' + d.message);
+  } catch { showToast('❌ असफल'); }
 }
 
 // ===== AVATAR UPLOAD =====
-function triggerAvatarUpload() {
-  document.getElementById('avatarUpload').click();
-}
-
-async function uploadAvatar(input) {
-  if (!input.files || !input.files[0]) return;
-
-  const file = input.files[0];
-  if (file.size > 5 * 1024 * 1024) {
-    showToast('❌ Image must be less than 5MB');
-    return;
-  }
-
-  const formData = new FormData();
-  formData.append('avatar', file);
-
+function triggerAvatarUpload() { document.getElementById('avatarUpload').click(); }
+document.getElementById('avatarUpload')?.addEventListener('change', async function(e) {
+  if (!this.files?.[0]) return;
+  const f = this.files[0];
+  if (f.size > 5*1024*1024) return showToast('❌ अधिकतम 5MB');
+  const fd = new FormData(); fd.append('avatar', f);
   try {
-    const response = await fetch(`${API_BASE_URL}/user/avatar`, {
-      method: 'POST',
-      credentials: 'include',
-      body: formData
-    });
+    const res = await fetch(`${API_BASE_URL}/user/avatar`, { method: 'POST', credentials: 'include', body: fd });
+    const d = await res.json();
+    if (d.success) {
+      userData.avatar = d.avatarUrl;
+      document.getElementById('avatarDisplay').innerHTML = `<img src="${d.avatarUrl}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`;
+      showToast('✅ अवतार अपडेट');
+    } else showToast('❌ ' + d.message);
+  } catch { showToast('❌ असफल'); }
+});
 
-    const data = await response.json();
+// ===== EVENT LISTENERS =====
+document.getElementById('tog1')?.addEventListener('click', function() { toggleSetting('dailyReminder', this); });
+document.getElementById('tog2')?.addEventListener('click', function() { toggleSetting('hindiFirst', this); });
+document.getElementById('tog3')?.addEventListener('click', function() { toggleSetting('autoNext', this); });
+document.getElementById('tog4')?.addEventListener('click', function() { toggleSetting('soundEffects', this); });
+document.getElementById('f-name')?.addEventListener('change', syncName);
+document.getElementById('f-email')?.addEventListener('change', syncEmail);
 
-    if (data.success) {
-      userData.avatar = data.avatarUrl;
-      document.getElementById('avatarDisplay').innerHTML = `<img src="${data.avatarUrl}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`;
-      showToast('✅ Avatar updated!');
-    } else {
-      showToast('❌ ' + data.message);
-    }
-  } catch (error) {
-    console.error('Avatar upload error:', error);
-    showToast('❌ Failed to upload avatar');
-  }
-}
-
-console.log('🕉 Gita Wisdom Profile Page Ready - API:', API_BASE_URL);
+console.log('🕉 प्रोफ़ाइल तैयार');
 </script>
 </body>
 </html>
